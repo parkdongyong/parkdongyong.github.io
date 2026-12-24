@@ -70,6 +70,7 @@ function fitCanvas(animate) {
 function syncCollapsedIndicatorLines() {
   if (!sideBar.classList.contains('is-collapsed')) return;
   const activeSub = document.querySelector('.nav-sub-item.is-active');
+  if (!activeSub) return;
 
   navLinks.forEach((item) => item.classList.remove('is-sub-active'));
   if (xCanvas.dataset.view === 'case-study') caseStudyNavLink.classList.add('is-selected', 'is-line-static', 'is-sub-active');
@@ -155,28 +156,80 @@ navLinks.forEach((link) => link.addEventListener('click', (e) => {
   const target = link.dataset.target, isCaseStudy = target === 'case-study';
   setCaseStudyOpen(isCaseStudy && !caseStudyGroup.classList.contains('is-open'));
   if (isCaseStudy && phone.matches) return; // 휴대폰에서는 프로젝트 목록만 열고, 고르면 이동
-  if (isCaseStudy) { showCaseStudy(); return; }
-  showView(target);
-  playEntrance(target);
+  if (isCaseStudy) showCaseStudy();
+  else { showView(target); playEntrance(target); }
+  saveAddress();
 }));
 
-caseStudySubItems.forEach((subItem) => subItem.addEventListener('click', (e) => {
-  e.preventDefault();
+function selectProject(subItem) {
   caseStudySubItems.forEach((el) => el.classList.remove('is-active', 'is-line-static'));
   subItem.classList.add('is-active');
   setCaseStudyOpen(!phone.matches);
   showCaseStudy();
+}
+caseStudySubItems.forEach((subItem) => subItem.addEventListener('click', (e) => {
+  e.preventDefault();
+  selectProject(subItem);
+  saveAddress();
 }));
 /* 휴대폰: 목록 바깥을 누르면 목록을 닫음 */
 document.addEventListener('click', (e) => { if (phone.matches && !caseStudyGroup.contains(e.target)) setCaseStudyOpen(false); });
 
 sidebarToggleBtn.addEventListener('click', () => setSidebarCollapsed(!sideBar.classList.contains('is-collapsed')));
 
+/* ================= 주소로 화면 기억하기 ================= */
+/* 화면마다 주소가 다름 (예: #about, #contact, #baemin, #career-root. Main은 # 없음).
+   새로고침하거나 링크를 공유하면 그 화면이 열리고, 브라우저의 뒤로 가기로 이전 화면에 돌아감 */
+const currentName = () => (xCanvas.dataset.view === 'case-study' ? document.querySelector('.nav-sub-item.is-active').dataset.case : xCanvas.dataset.view);
+const addressName = () => location.hash.slice(1);
+function saveAddress() {
+  stopKeeping();
+  const name = currentName();
+  if (name === (addressName() || 'main')) return;
+  history.pushState(null, '', name === 'main' ? location.pathname + location.search : `#${name}`);
+}
+/* 주소에 적힌 화면을 보여 줌. 모르는 이름이면 Main */
+function openAddress() {
+  const name = addressName(), subItem = [...caseStudySubItems].find((el) => el.dataset.case === name);
+  if (subItem) { selectProject(subItem); return; }
+  const target = name !== 'case-study' && Object.hasOwn(views, name) ? name : 'main';
+  setCaseStudyOpen(false);
+  showView(target);
+  playEntrance(target);
+}
+window.addEventListener('hashchange', () => { stopKeeping(); closeLightbox(); if (currentName() !== (addressName() || 'main')) openAddress(); });
+
+/* 새로고침하면 보던 스크롤 위치로 돌아감. 그림이 늦게 떠서 길이가 달라져도, 직접 스크롤하기 전까지 그 위치를 지킴 */
+const scrollerNow = () => (xCanvas.dataset.view === 'case-study' ? bmScrollDeck : views[xCanvas.dataset.view]);
+const screenKey = () => `${phone.matches ? 'phone' : 'pc'} ${currentName()}`;
+let keeping = null; // 되돌리는 중인 위치
+function stopKeeping() { keeping?.watch.disconnect(); keeping = null; }
+function saveScroll() {
+  try { sessionStorage.setItem('scroll', JSON.stringify({ key: screenKey(), top: keeping ? keeping.top : scrollerNow().scrollTop })); } catch {}
+}
+function restoreScroll() {
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('scroll')); } catch {}
+  if (!saved?.top || saved.key !== screenKey()) return;
+  const scroller = scrollerNow(), apply = () => scroller.scrollTo({ top: saved.top, behavior: 'instant' });
+  keeping = { top: saved.top, watch: new ResizeObserver(apply) };
+  [scroller, ...scroller.children].forEach((el) => keeping.watch.observe(el));
+  apply();
+}
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => window.addEventListener(type, stopKeeping, { capture: true, passive: true }));
+window.addEventListener('pagehide', saveScroll);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveScroll(); });
+
 window.addEventListener('resize', fitCanvas);
 window.addEventListener('orientationchange', fitCanvas);
 window.addEventListener('DOMContentLoaded', () => {
   fitCanvas();
-  setTimeout(() => { xCanvas.classList.add('sidebar-ready'); playEntrance('main'); }, 150);
+  if (addressName()) openAddress();
+  restoreScroll();
+  setTimeout(() => {
+    xCanvas.classList.add('sidebar-ready');
+    if (xCanvas.dataset.view === 'main') playEntrance('main');
+  }, 150);
 });
 
 /* ================= 밝은 화면/다크모드 전환 ================= */
