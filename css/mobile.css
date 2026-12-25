@@ -774,7 +774,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* ================= 손가락으로 누른 뒤 커진 채 남지 않게 함 ================= */
 .about-section-hover.is-settled > :not(.about-heading):hover, .voice-card.is-settled:hover, .tool-box.is-settled:hover, .wp-section.is-settled .wp-body:hover { transform: none; }
-.voice-card.is-settled:hover { background: var(--c-card); }
+.voice-card.is-settled:hover, [data-theme="dark"] .voice-card.is-settled:hover { background: var(--c-card); }
 
 /* ================= 프로젝트 화면의 맨 위로 / 맨 아래로 버튼 ================= */
 .m-jump { position: absolute; z-index: 20; right: 16px; bottom: calc(var(--m-bar) + 25px); display: grid; }
