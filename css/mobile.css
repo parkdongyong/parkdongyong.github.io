@@ -281,11 +281,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .m-side.is-right .m-p { text-align: right; }
 .m-ui.is-center { justify-items: center; gap: 28px; text-align: center; }
 .m-ui.is-center .m-p { text-wrap: balance; }
-.m-flow { display: grid; grid-template-columns: 1.1fr 28px 1fr; gap: 0 12px; align-items: center; margin-top: 24px; }
-.m-flow .m-arrow { width: 28px; margin: 0; }
+/* 간격을 %로 둬서 화면 폭이 달라져도 겹쳐 그린 화살표(is-over)의 시작점과 끝점이 화면 속 버튼에 맞음 */
+.m-flow { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 15.07%; align-items: center; margin-top: 24px; }
 .m-arrow.is-turn { width: 170px; margin: 18px auto 0; transform: translateX(16px); }
-.m-flow.is-camera { grid-template-columns: 1.55fr 24px 1fr; gap: 0 6px; margin: 14px 0 32px; }
-.m-flow.is-camera .m-arrow { width: 24px; }
+.m-flow.is-camera { grid-template-columns: 1.55fr 1fr; column-gap: 10.43%; align-items: end; margin: 14px 0 32px; }
 .m-flow figcaption { margin-bottom: 14px; letter-spacing: -0.02em; }
 
 /* 이전과 이후 */
@@ -427,6 +426,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .m-arrow.is-flow { position: relative; z-index: 1; width: 100%; pointer-events: none; }
 .m-arrow .is-on { stroke: #4B4B4B; }
 .m-arrow .is-dot { fill: #4B4B4B; stroke: none; }
+.m-arrow .is-light { stroke: #fff; } /* 어두운 화면 위를 지나는 부분 */
+.m-arrow .is-dot.is-light { fill: #fff; stroke: none; }
 .m-arrow.is-home { margin: -10.64% 0 6px; }
 .m-center.is-cut { margin-top: 32px !important; }
 .m-arrow.is-cart { margin: -24.64% 0 -40px; }
@@ -476,6 +477,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .m-pay .m-p { font-size: 13.5px; }
 .m-flow.is-even { position: relative; grid-template-columns: 1fr 1fr; column-gap: 10.4%; }
 .m-arrow.is-flow.is-over { position: absolute; left: 0; top: 0; width: 100%; margin: 0; }
+.m-flow.is-camera .m-arrow.is-over { top: auto; bottom: 0; } /* 글 줄 수가 바뀌어도 아래쪽 기준으로 맞음 */
 /* 진한 카드 */
 .m-darks { display: grid; gap: 16px; }
 .m-dark { padding: 28px 22px 30px; border-radius: 26px; background: linear-gradient(180deg, #4B4B4B, #6F6F6F); color: #EBEBEB; font-size: 13.5px; line-height: 21px; }
