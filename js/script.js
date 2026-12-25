@@ -1098,6 +1098,90 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     head.style.opacity = Math.max(0, (p - 0.7) / 0.3);
   }
 
+  /* ================= 배민 UI 1/2 평가 슬라이더 (PC와 휴대폰이 같은 동작을 씀) ================= */
+  /* data-rate가 붙은 사진 두 장(기울어진 폰 tilt, 평가 카드 flat)의 슬라이더를 가리고, 같은 모양의 움직이는 슬라이더를 얹음.
+     항목마다 0~5점 사이를 무작위로 오가며, 점수 하나에 닿을 때마다 부드럽게 멈춤. 두 사진은 서로 상관없이 따로 움직임.
+     숫자는 모두 원본 사진의 픽셀 좌표. from~to는 0점~5점 손잡이의 x, rows는 항목별 [0점의 y, 기울기] */
+  const rateShapes = {
+    tilt: { size: [482, 627], cover: [219, 192, 133, 150], from: 229, to: 340, thick: 8.4, ring: [6.8, 9], hole: [3.5, 4.7],
+      rows: [[206, -0.027], [230.2, -0.032], [254.4, -0.04], [278.7, -0.042], [303.1, -0.05], [327.3, -0.055]] },
+    flat: { size: [674, 400], cover: [274, 117, 254, 218], from: 288, to: 510, end: 512, thick: 12.5, ring: [14, 14], hole: [7, 7],
+      rows: [[134.5, 0], [171, 0], [207.5, 0], [244.5, 0], [280.5, 0], [317.5, 0]] }
+  };
+  function addRateSliders(image) {
+    const { size, cover, from, to, end = to, thick, ring, hole, rows } = rateShapes[image.dataset.rate];
+    const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((name) => +image.getAttribute(name));
+    const scale = Math.min(w / size[0], h / size[1]);
+    const box = addSvg(image.parentNode, 'g', { transform: `translate(${x + (w - size[0] * scale) / 2} ${y + (h - size[1] * scale) / 2}) scale(${scale})` });
+    image.after(box);
+    box.style.visibility = 'hidden'; // 사진이 뜬 다음에 보임
+    image.addEventListener('load', () => { box.style.visibility = ''; }, { once: true });
+    addSvg(box, 'rect', { x: cover[0], y: cover[1], width: cover[2], height: cover[3], style: 'fill: #fff' }); // 카드는 다크모드에서도 흰색이라, 테마를 따르지 않게 style로 넣음
+    const sliders = rows.map(([y0, slope]) => {
+      const bar = (color, x2) => addSvg(box, 'line', { x1: from, y1: y0, x2, y2: y0 + (x2 - from) * slope, stroke: color, 'stroke-width': thick, 'stroke-linecap': 'round' });
+      bar('#D9D9D9', end);
+      const fill = bar('#0E0E0E', to), handle = addSvg(box, 'g', {});
+      addSvg(handle, 'ellipse', { rx: ring[0], ry: ring[1], fill: '#0E0E0E' });
+      addSvg(handle, 'ellipse', { rx: hole[0], ry: hole[1], fill: '#fff' });
+      return { fill, handle, y0, slope };
+    });
+    return (scores) => sliders.forEach(({ fill, handle, y0, slope }, i) => {
+      const dx = (to - from) * scores[i] / 5, px = (from + dx).toFixed(2), py = (y0 + dx * slope).toFixed(2);
+      setAttr(fill, 'x2', px);
+      setAttr(fill, 'y2', py);
+      setAttr(handle, 'transform', `translate(${px} ${py})`);
+    });
+  }
+  const between = (min, max) => min + Math.random() * (max - min);
+  const shuffle = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(([, v]) => v);
+  const easeInOut = (t) => t * t * t * (t * (t * 6 - 15) + 10); // 멈춘 상태에서 출발해 멈춘 상태로 도착
+  /* 사진 한 장의 점수 여섯 개. 여섯 항목이 0~5점을 하나씩 나눠 가져서, 0점부터 5점까지 늘 고르게 퍼져 있음.
+     오래 쉰 항목부터 가까운 점수의 항목과 자리를 바꿔서, 한 점수에 2초 넘게 머물지 않음. 방금 떠난 점수(from)로는 되도록 돌아가지 않음. 1점씩 움직이며 지나는 점수에서는 살짝, 도착한 점수에서는 조금 더 오래 멈춤 */
+  function wanderScores() {
+    let rows, time, last, pickAt;
+    const reset = () => {
+      rows = shuffle([0, 1, 2, 3, 4, 5]).map((score) => ({ score, next: score, goal: score, start: 0, move: 0 }));
+      time = last = 0;
+      pickAt = between(200, 700);
+    };
+    /* start에 score를 떠나 move(ms) 동안 next로 감 */
+    const step = (row, start) => Object.assign(row, { next: row.score + Math.sign(row.goal - row.score), start, move: between(800, 1100) });
+    return (elapsed) => {
+      if (!elapsed) reset();
+      time += Math.min(elapsed - last, 50); // 다른 탭에 다녀와도 갑자기 건너뛰지 않음
+      last = elapsed;
+      rows.forEach((row) => {
+        if (row.score === row.goal || time < row.start + row.move) return;
+        row.score = row.next;
+        if (row.score === row.goal) row.start = time + between(300, 700); // 이때까지 쉼
+        else step(row, time + 220);
+      });
+      const isResting = (row) => row.score === row.goal;
+      const row = rows.filter((one) => isResting(one) && time >= one.start).sort((a, b) => a.start - b.start)[0]; // 가장 오래 쉰 항목
+      if (row && time >= pickAt) {
+        const waited = time - row.start;
+        /* 자리를 바꿀 짝: 가까운 점수에서 쉬는 항목, 없으면 움직이는 항목과 목적지를 바꿈. 0점과 5점은 비지 않게 더 가까운 항목하고만 바꾸고, 그리로 가던 항목은 그대로 보냄 */
+        const mates = shuffle(rows).filter((one) => {
+          const isEnd = [0, 5].includes(row.score) || [0, 5].includes(one.goal), gap = Math.abs(one.goal - row.score);
+          if (one === row || one.goal === row.from || one.from === row.score || gap > (isEnd && waited < 800 ? 1 : 2)) return false;
+          return isResting(one) ? time >= one.start : waited > 150 && one.score !== row.score && Math.abs(one.next - row.score) <= 2 && (waited > 800 || ![0, 5].includes(one.goal));
+        });
+        const mate = mates.find(isResting) || mates[0] || (waited > 1000 && shuffle(rows).find((one) => one !== row && (isResting(one) || one.score !== row.score) && Math.abs(one.goal - row.score) <= 3));
+        if (mate) {
+          const starting = isResting(mate) ? [row, mate] : [row];
+          [row.goal, mate.goal] = [mate.goal, row.score];
+          starting.forEach((one) => { one.from = one.score; step(one, time + between(0, 200)); });
+          pickAt = time + between(50, 250);
+        }
+      }
+      return rows.map((row) => row.score === row.goal ? row.score : row.score + (row.next - row.score) * easeInOut(clamp((time - row.start) / row.move)));
+    };
+  }
+  [byId('bmSlide7'), document.querySelector('.m-case [data-rate]').closest('.m-ui')].forEach((area) => {
+    const screens = findAll(area, '[data-rate]').map((image) => ({ show: addRateSliders(image), scoresAt: wanderScores() }));
+    loopOnView([area], (elapsed) => screens.forEach(({ show, scoresAt }) => show(scoresAt(elapsed))));
+  });
+
   /* ================= 모아 5번, 커리어루트 2번 화살표 ================= */
   /* 화살표가 data-step 순서대로 그려짐 */
   ['moaSlide5', 'careerSlide2'].forEach((id) => {
