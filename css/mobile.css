@@ -425,7 +425,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .m-ab.is-flowing { column-gap: 4.64%; }
 .m-arrow.is-flow { position: relative; z-index: 1; width: 100%; pointer-events: none; }
 .m-arrow .is-on { stroke: #4B4B4B; }
-.m-arrow .is-dot { fill: #4B4B4B; stroke: none; }
 .m-arrow .is-light { stroke: #fff; } /* 어두운 화면 위를 지나는 부분 */
 .m-arrow.is-home { margin: -10.64% 0 6px; }
 .m-center.is-cut { margin-top: 32px !important; }
@@ -601,7 +600,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .is-wishstep .m-cut { font-size: 16px; word-break: keep-all; }
 .is-wishstep .m-p { font-size: 13.5px; line-height: 22px; }
 .m-after-shot { margin-top: 24px; }
-.m-arrow .is-dot.is-free { fill: var(--m-mark); }
 /* AI 비서의 두 가지 모드 */
 .m-modes { display: grid; gap: 12px; margin-top: 26px; }
 .m-modes div { padding: 20px 22px 22px; border-radius: 20px; background: #4B4B4B; color: #FFFFFF; font-size: 13.5px; line-height: 22px; }
@@ -753,8 +751,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* '커리어루트 시작하기' 버튼에서 다음 내용의 홈 화면으로. 폭 345 기준으로 함께 커지고 작아짐 */
 .m-pass { position: relative; margin-top: -15.3%; }
 .m-pass .m-arrow { margin: 0; }
-[data-case="career-root"] .m-arrow .is-on { stroke: #D6D6D6; }
-[data-case="career-root"] .m-arrow .is-dot { fill: #D6D6D6; }
+[data-case="career-root"] .m-arrow .is-on { stroke: #fff; }
 .m-pass > div { position: absolute; left: 0; top: 18%; bottom: 16%; width: 84%; display: grid; align-content: center; }
 .m-pass .m-h2 { margin-bottom: 10px; }
 /* 결과: 원에서 선으로 이어진 이름표 */
