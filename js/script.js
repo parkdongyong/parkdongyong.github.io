@@ -613,6 +613,12 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     setAttr(byId(sweep).firstElementChild, 'd', `M${cx} ${cy}V${cy - r}A${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${cx + r * Math.sin(a)} ${cy - r * Math.cos(a)}Z`);
     els.forEach((el) => p < 1 ? el.setAttribute('clip-path', `url(#${sweep})`) : el.removeAttribute('clip-path'));
   }
+  /* 반원 그래프: 왼쪽 끝에서 시계 방향으로 end(도)의 p(0~1)만큼만 보이게 자름 */
+  function drawGauge(el, sweep, cx, cy, r, end, p) {
+    const a = end * p * Math.PI / 180;
+    setAttr(byId(sweep).firstElementChild, 'd', `M${cx} ${cy}L${cx - r} ${cy + 10}L${cx - r} ${cy}A${r} ${r} 0 0 1 ${cx - r * Math.cos(a)} ${cy - r * Math.sin(a)}Z`);
+    if (p < 1) el.setAttribute('clip-path', `url(#${sweep})`); else el.removeAttribute('clip-path');
+  }
   /* 숫자 글자를 p(0~1)만큼의 값으로 바꿈. 소수점 자릿수는 원래 글자를 따름 */
   const countUp = (value, p) => (value * p).toFixed(value.includes('.') ? 1 : 0);
 
@@ -767,17 +773,19 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
 
   /* ================= 휴대폰용 Case Study (index.html의 .m-case) ================= */
   /* data-play가 붙은 묶음이 화면에 충분히 들어오면 안의 것을 재생
-     data-num: 숫자가 0에서 올라감, data-grow="x|y": 막대가 자람, data-pop: 원이 커짐, data-pie: 원그래프가 채워짐, data-late: 끝날 때쯤 나타남, data-rise: 떨어진 거리(px)에서 제자리로(data-x가 함께 있으면 옆에서) */
+     data-num: 숫자가 0에서 올라감, data-grow="x|y": 막대가 자람, data-pop: 원이 커짐, data-pie: 원그래프가 채워짐, data-gauge: 반원 그래프가 왼쪽부터 채워짐(data-end는 끝나는 각도), data-late: 끝날 때쯤 나타남, data-rise: 떨어진 거리(px)에서 제자리로(data-x가 함께 있으면 옆에서) */
   findAll(document, '.m-case [data-play]').forEach((box) => {
-    const nums = findAll(box, '[data-num]').map((el) => { const text = el.textContent; return { el, text, value: text.replace('%', '') }; });
+    const nums = findAll(box, '[data-num]').map((el) => { const text = el.textContent, [value] = text.match(/^[\d.]+/); return { el, text, value, unit: text.slice(value.length) }; });
     const grows = findAll(box, '[data-grow]'), pops = findAll(box, '[data-pop]'), lates = findAll(box, '[data-late]'), rises = findAll(box, '[data-rise]');
     const pies = findAll(box, '[data-pie]').map((el) => ({ els: [el], id: el.dataset.pie, cx: +el.dataset.cx, cy: +el.dataset.cy, r: +el.dataset.r }));
+    const gauges = findAll(box, '[data-gauge]').map((el) => ({ el, id: el.dataset.gauge, cx: +el.dataset.cx, cy: +el.dataset.cy, r: +el.dataset.r, end: +el.dataset.end }));
     playOnView(box, (t) => {
       const p = easeOut(t), done = t >= 1;
-      nums.forEach(({ el, text, value }) => { el.textContent = done ? text : countUp(value, p) + '%'; el.style.opacity = done ? '' : Math.min(1, p * 3); });
+      nums.forEach(({ el, text, value, unit }) => { el.textContent = done ? text : countUp(value, p) + unit; el.style.opacity = done ? '' : Math.min(1, p * 3); });
       grows.forEach((el) => { el.style.transform = done ? '' : el.dataset.grow === 'x' ? `scaleX(${p})` : `scaleY(${p})`; });
       pops.forEach((el) => { el.style.transform = done ? '' : `scale(${p})`; });
       pies.forEach(({ els, id, cx, cy, r }) => drawPie(els, id, cx, cy, r, p));
+      gauges.forEach(({ el, id, cx, cy, r, end }) => drawGauge(el, id, cx, cy, r, end, p));
       lates.forEach((el) => { el.style.opacity = done ? '' : clamp((p - 0.75) / 0.25); });
       rises.forEach((el) => { el.style.transform = done ? '' : `translate${'x' in el.dataset ? 'X' : 'Y'}(${(el.dataset.rise * (1 - p)).toFixed(2)}px)`; el.style.opacity = done ? '' : clamp(t * 4); });
     }, 1600, 0.6);
