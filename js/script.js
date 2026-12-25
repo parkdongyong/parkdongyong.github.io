@@ -666,6 +666,7 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
   /* 화살표, 여정 곡선: 위에서 아래로(data-draw="right"는 왼쪽에서 오른쪽으로) 한 번 그려짐 */
   findAll(document, '.m-case [data-draw]').forEach((el) => playOnView(el, (t) => { const p = (100 * easeOut(t)).toFixed(2); el.style.webkitMaskImage = el.style.maskImage = t < 1 ? `linear-gradient(${el.dataset.draw === 'right' ? '90deg, ' : ''}#000 ${p}%, transparent ${p}%)` : ''; }, +(el.dataset.time || 900), +(el.dataset.shown || 1)));
   /* 점선 화살표: 시작점에서 화살촉까지 그려졌다 사라지기를 반복. 점선은 그대로 두고 흰 선(mask)이 지나간 만큼만 보임 */
+  const syncedArrows = new Map(); // data-loop에 시간(ms)을 적은 화살표: 같은 묶음(.m-sec) 안에서는 길이가 달라도 함께 출발해 그 시간 뒤 함께 도착
   findAll(document, '.m-case [data-loop]').forEach((svg, i) => {
     const [line] = svg.children, length = line.getTotalLength() + 8, id = `mLoop${i}`, [, , width, height] = svg.getAttribute('viewBox').split(' ').map(Number);
     const shown = addSvg(svg, 'g', { mask: `url(#${id})` });
@@ -673,15 +674,19 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     const mask = addSvg(svg, 'mask', { id, maskUnits: 'userSpaceOnUse', x: -4, y: -4, width: width + 8, height: height + 8 });
     const show = addSvg(mask, 'path', { d: line.getAttribute('d'), fill: 'none', stroke: '#fff', 'stroke-width': 14, 'stroke-linecap': 'butt', 'stroke-dasharray': `${length} 9999` });
     const end = line.getPointAtLength(1e4), tip = addSvg(mask, 'circle', { cx: end.x, cy: end.y, r: 8, fill: '#fff' });
-    const fast = 'fast' in svg.dataset, speed = +svg.dataset.loop, hold = fast ? 100 : speed ? 700 : 1200; // data-fast: 빠르게 반복. data-loop="4": 1px을 그리는 시간(ms), 비우면 9
-    loopOnView([svg], (elapsed) => {
-      const time = Math.max(fast || speed ? 450 : 700, length * (speed || 9)), t = elapsed % (time + hold + 700), p = 0.5 - Math.cos(clamp(t / time) * Math.PI) / 2;
+    const fast = 'fast' in svg.dataset, synced = +svg.dataset.loop, hold = fast ? 100 : synced ? 700 : 1200; // data-fast: 빠르게 반복
+    const draw = (elapsed) => {
+      const time = synced || Math.max(fast ? 450 : 700, length * 9), t = elapsed % (time + hold + 700), p = 0.5 - Math.cos(clamp(t / time) * Math.PI) / 2;
       setAttr(show, 'stroke-dasharray', `${(length * p).toFixed(1)} 9999`);
       setAttr(show, 'visibility', p ? 'visible' : 'hidden');
       setAttr(tip, 'visibility', p > 0.93 ? 'visible' : 'hidden');
       shown.style.opacity = 1 - clamp((t - time - hold) / (fast ? 200 : 400));
-    });
+    };
+    if (!synced) return loopOnView([svg], draw);
+    const box = svg.closest('.m-sec');
+    syncedArrows.set(box, [...(syncedArrows.get(box) || []), { svg, draw }]);
   });
+  syncedArrows.forEach((arrows) => loopOnView(arrows.map(({ svg }) => svg), (elapsed) => arrows.forEach(({ draw }) => draw(elapsed))));
 
   /* 가로로 긴 그림 아래의 스크롤바 */
   findAll(document, '.m-scrollbar').forEach((bar) => {

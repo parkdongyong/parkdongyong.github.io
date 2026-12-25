@@ -427,7 +427,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .m-arrow .is-on { stroke: #4B4B4B; }
 .m-arrow .is-dot { fill: #4B4B4B; stroke: none; }
 .m-arrow .is-light { stroke: #fff; } /* 어두운 화면 위를 지나는 부분 */
-.m-arrow .is-dot.is-light { fill: #fff; stroke: none; }
 .m-arrow.is-home { margin: -10.64% 0 6px; }
 .m-center.is-cut { margin-top: 32px !important; }
 .m-arrow.is-cart { margin: -24.64% 0 -40px; }
