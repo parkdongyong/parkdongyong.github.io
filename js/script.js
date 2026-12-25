@@ -589,8 +589,6 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
 /* ================= 슬라이드 애니메이션 (여기부터 끝까지) =================
    컴퓨터에서 '동작 줄이기'를 켠 사람에게는 재생하지 않고 완성된 모습만 보여 줌 */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
   /* ================= 함께 쓰는 도구 ================= */
   const byId = (id) => document.getElementById(id);
   const findAll = (root, q) => [...root.querySelectorAll(q)];
@@ -646,6 +644,127 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     slides.forEach((slide) => io.observe(slide));
   }
 
+  /* ================= 모아 사진 속 연결선 덮기 ================= */
+  /* 모아 6·9·13~17번 사진에는 예전 연결선(실선과 동그라미)이 그려져 있음. 배경으로 덮고, 그 위에 index.html의 점선 화살표(.flow)를 보여 줌
+     d: 예전 선의 경로, w: 덮는 너비, start/end: 예전 동그라미
+     copy: 선 뒤에 휴대폰 테두리 등이 있는 구간 [x, y, 너비, 높이, dy]. 흰색 대신 사진을 세로로 dy만큼 옮겨 덮어 뒤 그림이 끊기지 않게 함 */
+  /* 선 d의 둘레(여백 pad 포함). 덮개와 가리개를 이 범위로만 만듦 */
+  function around(d, pad) {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    const length = path.getTotalLength(), spots = Array.from({ length: 101 }, (_, i) => path.getPointAtLength(length * i / 100));
+    const xs = spots.map((s) => s.x), ys = spots.map((s) => s.y);
+    const x = Math.max(0, Math.floor(Math.min(...xs)) - pad), y = Math.max(0, Math.floor(Math.min(...ys)) - pad);
+    return { x, y, width: Math.min(2295, Math.ceil(Math.max(...xs)) + pad) - x, height: Math.min(1291, Math.ceil(Math.max(...ys)) + pad) - y };
+  }
+  Object.entries({
+    moaSlide6: [
+      { d: 'M1305 509.7H1477.7A12 12 0 0 1 1489.7 521.7V699', w: 9, start: [1305, 509.7] },
+      { d: 'M902 1009.5H798', w: 7, start: [902, 1009.5], copy: [780, 990, 145, 40, -28], screen: [780, 990, 61, 40] }
+    ],
+    moaSlide9: [{ d: 'M1200 1122H1393.6', w: 7, end: [1393.6, 1122], copy: [1190, 1100, 225, 44, -24], screen: [1190, 1100, 45, 44] }],
+    moaSlide13: [{ d: 'M926 2.5H439.5A15 15 0 0 0 424.5 17.5V694', w: 10, copy: [775, 0, 155, 9, -14] }],
+    moaSlide14: [{ d: 'M1610 505.5H1162A14.5 14.5 0 0 0 1147.5 520V741', w: 11 }],
+    moaSlide15: [
+      { d: 'M541 1046.5H637.7A22 22 0 0 0 659.7 1024.5V610.3A22 22 0 0 1 681.7 588.3H770', w: 9, end: [770, 588.3], copy: [[530, 1040, 60, 13, 10], [738, 575, 16, 27, -20]], screen: [[530, 1040, 36, 13], [754, 570, 34, 36]] },
+      { d: 'M1703.3 958.7H1816', w: 9, start: [1703.3, 958.7], copy: [1688, 943, 130, 32, -22], screen: [1688, 943, 59, 32] }
+    ],
+    moaSlide16: [
+      { d: 'M299.5 599V692A25 25 0 0 0 324.5 717H494', w: 10, start: [299.2, 599] },
+      { d: 'M1715.8 599Q1772 577 1834 610', w: 20, start: [1715.8, 599], copy: [1700, 570, 140, 50, 28], solid: true }
+    ],
+    moaSlide17: [{ d: 'M573.7 652.5V600A22 22 0 0 1 595.7 578H1130', w: 9, start: [573.7, 652.5] }]
+  }).forEach(([id, lines]) => {
+    const slide = byId(id), svg = slide.querySelector('svg'), image = svg.querySelector('image');
+    lines.forEach(({ d, w, start, end, copy = [], screen = [], solid }, n) => {
+      const name = `${id}Line${n}`, cover = addSvg(svg, 'g', { mask: `url(#${name})` }), area = around(d, w + 20);
+      const list = (v) => (Array.isArray(v[0]) || !v.length ? v : [v]), copies = list(copy), screens = list(screen);
+      const atCopy = ([x, y]) => copies.some((c) => c[0] === x && c[1] === y);
+      /* 흰색은 copy 구간과, 따로 떨어진 screen 구간을 비우고 칠함 (겹치면 Safari에서 테두리 위에 옅은 윤곽선이 생김) */
+      addSvg(cover, 'path', { d: `M${area.x} ${area.y}h${area.width}v${area.height}h${-area.width}Z${[...copies, ...screens.filter((s) => !atCopy(s))].map(([x, y, width, height]) => `M${x + 1} ${y + 1}h${width - 2}v${height - 2}h${2 - width}Z`).join('')}`, 'fill-rule': 'evenodd', fill: '#fff', class: 'flow-cover' });
+      /* 다크모드 사진은 바탕이 투명해서, 옮겨 덮는 사진 뒤에도 바탕색을 깔아 줌 */
+      if (!solid) copies.forEach(([x, y, width, height]) => { // solid: 사진에 투명한 곳이 없는 구간은 필요 없음 (Safari에서 옅은 윤곽선이 생김)
+        const skip = screens.find((s) => s[0] === x && s[1] === y)?.[2] ?? 0; // 흰 화면이 깔릴 자리는 비움 (Safari에서 옅은 윤곽선이 생김)
+        addSvg(cover, 'rect', { x: x + skip, y, width: width - skip, height, class: 'flow-cover flow-under' });
+      });
+      /* 끝점이 흰 휴대폰 화면 안에 있는 곳은 다크모드에서도 흰색으로 덮음 */
+      screens.forEach(([x, y, width, height]) => addSvg(cover, 'rect', { x, y, width, height, fill: '#fff', class: 'flow-screen' }));
+      copies.forEach(([x, y, width, height, dy], c) => {
+        addSvg(addSvg(svg, 'clipPath', { id: `${name}Clip${c}` }), 'rect', { x, y, width, height });
+        const moved = addSvg(cover, 'g', { 'clip-path': `url(#${name}Clip${c})` }).appendChild(image.cloneNode());
+        moved.setAttribute('y', +image.getAttribute('y') + dy);
+      });
+      const mask = addSvg(svg, 'mask', { id: name, maskUnits: 'userSpaceOnUse', ...area }), point = start || end;
+      addSvg(mask, 'path', { d, fill: 'none', stroke: '#fff', 'stroke-width': w });
+      if (point) addSvg(mask, 'circle', { cx: point[0], cy: point[1], r: 13, fill: '#fff' });
+      image.after(cover);
+    });
+  });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // 아래는 모두 움직임
+
+  /* ================= 화살표 (네 프로젝트, PC와 휴대폰 모두 같은 모양과 움직임) ================= */
+  /* 모양: 동그라미 없이 시작하는 얇은 점선 + 끝의 열린 화살촉. PC는 index.html의 .flow, 휴대폰은 .m-arrow[data-loop]
+     움직임: 그려짐 900 → 머묾 700 → 사라짐 400 → 쉼 300 (ms). 길이가 달라도 한 화면의 화살표는 함께 출발하고 함께 도착 */
+  const drawTime = 900, holdTime = 700;
+  const arrowAt = (elapsed) => {
+    const t = elapsed % (drawTime + holdTime + 700);
+    return { p: 0.5 - Math.cos(clamp(t / drawTime) * Math.PI) / 2, opacity: 1 - clamp((t - drawTime - holdTime) / 400) };
+  };
+  /* data-link: 다음 슬라이드까지 한 줄로 이어지는 화살표 (엽떡 15→16번, 커리어루트 8→9번). 값은 출발점부터의 거리 */
+  const linkedSlides = [['ytSlide15', 'ytSlide16'], ['careerSlide8', 'careerSlide9']];
+  const flowSlides = findAll(document, '.bm-slide').filter((slide) => slide.querySelector('.flow'));
+  [...linkedSlides.map((ids) => ids.map(byId)), ...flowSlides.filter((slide) => !linkedSlides.flat().includes(slide.id)).map((slide) => [slide])].forEach((slides) => {
+    const flows = slides.flatMap((slide) => findAll(slide, '.flow')).map((el) => {
+      const line = el.querySelector('.flow-line'), [on, off] = line.getAttribute('stroke-dasharray').split(' ').map(Number);
+      return { el, line, head: el.querySelector('.flow-head'), on, step: on + off, length: line.getTotalLength(), link: el.dataset.link, from: +(el.dataset.link || 0) };
+    });
+    const whole = Math.max(...flows.filter((f) => f.link).map((f) => f.from + f.length));
+    flows.forEach(({ line }) => line.removeAttribute('stroke-dashoffset')); // 이어지는 점선의 시작 위치는 아래에서 계산
+    loopOnView(slides, (elapsed) => {
+      const { p, opacity } = arrowAt(elapsed);
+      flows.forEach(({ el, line, head, on, step, length, link, from }) => {
+        const shown = clamp((link ? whole : length) * p - from, 0, length), parts = [];
+        /* 앞에서부터 shown 길이까지만 점선을 보여 줌 */
+        for (let at = -(from % step); at < shown; at += step) {
+          const start = Math.max(at, 0), end = Math.max(start, Math.min(at + on, shown));
+          parts.push((end - start).toFixed(2), (at + step < shown ? at + step - end : 9999).toFixed(2));
+        }
+        line.style.visibility = parts.length ? '' : 'hidden';
+        if (parts.length) setAttr(line, 'stroke-dasharray', parts.join(' '));
+        if (head) head.style.opacity = clamp((shown - length + 16) / 16);
+        el.style.opacity = opacity;
+      });
+    });
+  });
+
+  /* 배달의민족 8번: 사진 속 화살표를 마스크로 가렸다가 같은 움직임으로 보여 줌 */
+  {
+    const full = { x: 0, y: 0, width: 1530, height: 860.625 };
+    /* image 위에 마스크를 씌워 돌려줌. 마스크 안의 검은 선은 가려지고 흰 선은 보임 */
+    function addMask(svg, image, id) {
+      const mask = addSvg(svg, 'mask', { id, maskUnits: 'userSpaceOnUse', ...full });
+      addSvg(mask, 'rect', { ...full, fill: '#fff' });
+      image.setAttribute('mask', `url(#${id})`);
+      return mask;
+    }
+    const slide = byId('bmSlide8'), svg = slide.querySelector('svg');
+    const mask = addMask(svg, svg.querySelector('image[x^="123"]'), 'bmSlide8Flow');
+    const arrows = ['M264.5 600.6H283.5V543.3H302.6', 'M441 536.1H463.4V404.8H514.8', 'M698.7 410H731.7V490.1H770.8'].map((d) => {
+      addSvg(mask, 'path', { d, fill: 'none', stroke: '#000', 'stroke-width': 16 });
+      const show = addSvg(mask, 'path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 16 });
+      return { show, length: show.getTotalLength() };
+    });
+    loopOnView([slide], (elapsed) => {
+      const { p, opacity } = arrowAt(elapsed);
+      arrows.forEach(({ show, length }) => {
+        show.style.visibility = p ? '' : 'hidden';
+        setAttr(show, 'stroke-dasharray', `${length * p} 9999`);
+        show.style.opacity = opacity;
+      });
+    });
+  }
+
   /* ================= 휴대폰용 Case Study (index.html의 .m-case) ================= */
   /* data-play가 붙은 묶음이 화면에 충분히 들어오면 안의 것을 재생
      data-num: 숫자가 0에서 올라감, data-grow="x|y": 막대가 자람, data-pop: 원이 커짐, data-pie: 원그래프가 채워짐, data-late: 끝날 때쯤 나타남, data-rise: 떨어진 거리(px)에서 제자리로(data-x가 함께 있으면 옆에서) */
@@ -666,7 +785,7 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
   /* 화살표, 여정 곡선: 위에서 아래로(data-draw="right"는 왼쪽에서 오른쪽으로) 한 번 그려짐 */
   findAll(document, '.m-case [data-draw]').forEach((el) => playOnView(el, (t) => { const p = (100 * easeOut(t)).toFixed(2); el.style.webkitMaskImage = el.style.maskImage = t < 1 ? `linear-gradient(${el.dataset.draw === 'right' ? '90deg, ' : ''}#000 ${p}%, transparent ${p}%)` : ''; }, +(el.dataset.time || 900), +(el.dataset.shown || 1)));
   /* 점선 화살표: 시작점에서 화살촉까지 그려졌다 사라지기를 반복. 점선은 그대로 두고 흰 선(mask)이 지나간 만큼만 보임 */
-  const drawTime = 900, holdTime = 700, syncedArrows = new Map(); // 모든 프로젝트의 점선 화살표가 같은 시간(ms) 동안 그려짐. 같은 묶음(.m-sec) 안에서는 길이가 달라도 함께 출발하고 함께 도착
+  const syncedArrows = new Map(); // 같은 묶음(.m-sec) 안에서는 길이가 달라도 함께 출발하고 함께 도착
   findAll(document, '.m-case [data-loop]').forEach((svg, i) => {
     const [line] = svg.children, length = line.getTotalLength() + 8, id = `mLoop${i}`, [, , width, height] = svg.getAttribute('viewBox').split(' ').map(Number);
     const shown = addSvg(svg, 'g', { mask: `url(#${id})` });
@@ -675,11 +794,11 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     const show = addSvg(mask, 'path', { d: line.getAttribute('d'), fill: 'none', stroke: '#fff', 'stroke-width': 14, 'stroke-linecap': 'butt', 'stroke-dasharray': `${length} 9999` });
     const end = line.getPointAtLength(1e4), tip = addSvg(mask, 'circle', { cx: end.x, cy: end.y, r: 8, fill: '#fff' });
     const draw = (elapsed) => {
-      const t = elapsed % (drawTime + holdTime + 700), p = 0.5 - Math.cos(clamp(t / drawTime) * Math.PI) / 2;
+      const { p, opacity } = arrowAt(elapsed);
       setAttr(show, 'stroke-dasharray', `${(length * p).toFixed(1)} 9999`);
       setAttr(show, 'visibility', p ? 'visible' : 'hidden');
       setAttr(tip, 'visibility', p > 0.93 ? 'visible' : 'hidden');
-      shown.style.opacity = 1 - clamp((t - drawTime - holdTime) / 400);
+      shown.style.opacity = opacity;
     };
     const box = svg.closest('.m-sec') || svg;
     syncedArrows.set(box, [...(syncedArrows.get(box) || []), { svg, draw }]);
@@ -808,39 +927,6 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     });
   }
 
-  /* ================= 배민 5번, 6번 화살표 ================= */
-  /* 화살표가 모양을 따라 왼쪽에서 오른쪽으로 순서대로 그려짐 (사진 속 화살표를 마스크로 가렸다가 보여 줌) */
-  const full = { x: 0, y: 0, width: 1530, height: 860.625 };
-  /* image 위에 마스크를 씌워 돌려줌. 마스크 안의 검은 선은 가려지고 흰 선은 보임 */
-  function addMask(svg, image, id) {
-    const mask = addSvg(svg, 'mask', { id, maskUnits: 'userSpaceOnUse', ...full });
-    addSvg(mask, 'rect', { ...full, fill: '#fff' });
-    image.setAttribute('mask', `url(#${id})`);
-    return mask;
-  }
-  Object.entries({
-    bmSlide5: [{ image: 'x^="520"', d: 'M520 600H568', w: 24 }, { image: 'x^="964"', d: 'M964 600H1012', w: 24 }],
-    bmSlide6: [{ image: 'y^="762"', d: 'M420 776.7H1114', w: 30 }]
-  }).forEach(([id, arrows]) => {
-    const slide = byId(id), svg = slide.querySelector('svg');
-    const lines = arrows.map(({ image, d, w }, i) => {
-      const mask = addMask(svg, svg.querySelector(`image[${image}]`), `${id}Arrow${i}`);
-      const style = { d, fill: 'none', 'stroke-width': w, 'stroke-linecap': 'square' };
-      addSvg(mask, 'path', { ...style, stroke: '#000' });
-      const show = addSvg(mask, 'path', { ...style, stroke: '#fff' }), length = show.getTotalLength() + w;
-      setAttr(show, 'stroke-dasharray', `${length} ${length}`);
-      return { show, length };
-    });
-    playOnView(slide, (time) => {
-      const p = time < 0.5 ? 2 * time * time : 1 - 2 * (1 - time) ** 2;
-      lines.forEach(({ show, length }, i) => {
-        const t = clamp(p * lines.length - i);
-        show.style.display = t ? '' : 'none';
-        show.setAttribute('stroke-dashoffset', length * (1 - t));
-      });
-    });
-  });
-
   /* ================= 배민 10번 그래프 ================= */
   /* 막대·도넛·수치가 0에서 차오름 */
   {
@@ -940,142 +1026,6 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     }, 1800, id === 'ytSlide19' ? 0.7 : 0.5); // 19번은 수치가 아래쪽에 있어, 슬라이드가 더 올라온 뒤 시작
   });
 
-  /* ================= 엽떡 7번, 8번, 9번, 10번, 15번, 16번 점선 화살표 + 배민 8번 화살표 + 모아 연결선 + 커리어루트 8→9번 연결선 ================= */
-  /* 엽기떡볶이 7~10·15·16번: 출발점 동그라미가 나타난 뒤 점선 화살표가 도착점까지 그려지고, 화살표마다 따로 계속 반복됨
-     15번과 16번은 시계 하나를 함께 씀: data-link가 있는 점선은 15번에서 출발해 16번의 두 도착점까지 한 줄로 이어 그려짐 (값은 출발점부터의 거리)
-     커리어루트 8→9번도 15→16번과 같은 방식으로 이어 그려짐 (점선이 아닌 실선)
-     모아 6·9·13~17번 연결선과 배달의민족 8번(UI 2/2): 같은 속도와 간격으로 반복됨 (사진 속 화살표를 마스크로 가렸다가 보여 줌) */
-  {
-    const LONG = 500, SHORT = 500;  // 긴 화살표, 짧은 화살표를 그리는 시간(ms)
-    const DOT = 250;                // 출발점 동그라미가 커지며 나타나는 시간(ms)
-    const HOLD = 600, FADE = 300, REST = 100; // 완성 후 유지, 사라짐, 다시 시작 전 쉼(ms)
-    [['ytSlide7'], ['ytSlide8'], ['ytSlide9'], ['ytSlide10'], ['ytSlide15', 'ytSlide16'], ['careerSlide8', 'careerSlide9']].forEach((ids) => {
-      const slides = ids.map((id) => byId(id));
-      const flows = slides.flatMap((slide) => findAll(slide, '.yt-flow')).map((el) => {
-        const line = el.querySelector('.yt-flow-line'), length = line.getTotalLength(), dash = line.getAttribute('stroke-dasharray');
-        const link = el.dataset.link, time = link || length > 300 ? LONG : SHORT;
-        return { el, line, link, from: +(link || 0), total: length, end: el.querySelector('.yt-flow-end'), head: el.querySelector('.yt-flow-head'), dot: el.querySelector('.yt-flow-dot'), length, dash, on: dash.split(' ').map(Number), time, wait: 0 };
-      });
-      /* 앞에서부터 shown 길이까지만 점선을 보여 줌 */
-      function reveal({ line, head, length, dash, on, from, total }, p) {
-        const shown = clamp(total * p - from, 0, length), parts = [];
-        for (let s = 0, i = 0; s < shown; i += 2) {
-          const d = on[i % on.length], g = on[(i + 1) % on.length];
-          parts.push(Math.min(d, shown - s), s + d < shown ? g : 9999);
-          s += d + g;
-        }
-        if (parts.length) parts[parts.length - 1] = 9999;
-        line.style.visibility = parts.length ? '' : 'hidden';
-        setAttr(line, 'stroke-dasharray', shown >= length ? dash : parts.map((v) => +v.toFixed(2)).join(' ') || dash);
-        if (head) head.style.opacity = clamp((shown - length + 16) / 16);
-      }
-      /* 이어진 점선: 전체 길이를 함께 쓰고, 끝점 동그라미는 선이 닿는 순간 나타남 */
-      const linked = flows.filter((f) => f.link), whole = Math.max(...linked.map((f) => f.from + f.length));
-      linked.forEach((f) => { f.total = whole; f.arrive = DOT + (f.time * Math.acos(1 - (2 * (f.from + f.length)) / whole)) / Math.PI; });
-      flows.forEach((f) => { if (f.dot || f.link) f.wait = DOT; f.radius = +(f.dot || f.end)?.getAttribute('r'); });
-      /* 살짝 커졌다가 제 크기로 돌아옴 */
-      function pop(dot, radius, t) {
-        const q = clamp(t / DOT) - 1;
-        setAttr(dot, 'r', (radius * Math.max(0, 1 + 2.7 * q ** 3 + 1.7 * q ** 2)).toFixed(2));
-      }
-      function draw(elapsed) {
-        flows.forEach((f) => {
-          const drawn = f.wait + f.time, t = elapsed % (drawn + HOLD + FADE + REST), p = clamp((t - f.wait) / f.time);
-          if (f.dot) pop(f.dot, f.radius, t);
-          if (f.end) pop(f.end, f.radius, t - f.arrive);
-          reveal(f, 0.5 - Math.cos(p * Math.PI) / 2);
-          f.el.style.opacity = 1 - clamp((t - drawn - HOLD) / FADE);
-        });
-      }
-      loopOnView(slides, draw);
-    });
-
-    /* 배달의민족 8번 */
-    const slide = byId('bmSlide8'), svg = slide.querySelector('svg');
-    const mask = addMask(svg, svg.querySelector('image[x^="123"]'), 'bmSlide8Flow');
-    const arrows = ['M264.5 600.6H283.5V543.3H302.6', 'M441 536.1H463.4V404.8H514.8', 'M698.7 410H731.7V490.1H770.8'].map((d) => {
-      addSvg(mask, 'path', { d, fill: 'none', stroke: '#000', 'stroke-width': 16 });
-      const show = addSvg(mask, 'path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 16 }), length = show.getTotalLength();
-      return { show, length, time: length > 200 ? LONG : SHORT };
-    });
-    loopOnView([slide], (elapsed) => arrows.forEach(({ show, length, time }) => {
-      const t = elapsed % (time + HOLD + FADE + REST), p = 0.5 - Math.cos(clamp(t / time) * Math.PI) / 2;
-      show.style.visibility = p ? '' : 'hidden';
-      setAttr(show, 'stroke-dasharray', `${length * p} 9999`);
-      show.style.opacity = 1 - clamp((t - time - HOLD) / FADE);
-    }));
-
-    /* 모아 6번, 9번, 13~17번: 사진 속 연결선을 배경색으로 덮어 두었다가 같은 속도와 간격으로 드러냄
-       d: 선의 경로, w: 덮는 너비, start/end: 시작점/끝점 동그라미
-       copy: 선 뒤에 휴대폰 테두리 등이 있는 구간 [x, y, 너비, 높이, dy]. 흰색 대신 사진을 세로로 dy만큼 옮겨 덮어 뒤 그림이 끊기지 않게 함 */
-    /* 선 d의 둘레(여백 pad 포함). 덮개와 가리개를 이 범위로만 만듦 (슬라이드 전체로 두면 매 순간 계산이 많아 버벅임) */
-    function around(d, pad) {
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', d);
-      const length = path.getTotalLength(), spots = Array.from({ length: 101 }, (_, i) => path.getPointAtLength(length * i / 100));
-      const xs = spots.map((s) => s.x), ys = spots.map((s) => s.y);
-      const x = Math.max(0, Math.floor(Math.min(...xs)) - pad), y = Math.max(0, Math.floor(Math.min(...ys)) - pad);
-      return { x, y, width: Math.min(2295, Math.ceil(Math.max(...xs)) + pad) - x, height: Math.min(1291, Math.ceil(Math.max(...ys)) + pad) - y };
-    }
-    Object.entries({
-      moaSlide6: [
-        { d: 'M1305 509.7H1477.7A12 12 0 0 1 1489.7 521.7V699', w: 9, start: [1305, 509.7] },
-        { d: 'M902 1009.5H798', w: 7, start: [902, 1009.5], copy: [780, 990, 145, 40, -28], screen: [780, 990, 61, 40] }
-      ],
-      moaSlide9: [{ d: 'M1200 1122H1393.6', w: 7, end: [1393.6, 1122], copy: [1190, 1100, 225, 44, -24], screen: [1190, 1100, 45, 44] }],
-      moaSlide13: [{ d: 'M926 2.5H439.5A15 15 0 0 0 424.5 17.5V694', w: 10, copy: [775, 0, 155, 9, -14] }],
-      moaSlide14: [{ d: 'M1610 505.5H1162A14.5 14.5 0 0 0 1147.5 520V741', w: 11 }],
-      moaSlide15: [
-        { d: 'M541 1046.5H637.7A22 22 0 0 0 659.7 1024.5V610.3A22 22 0 0 1 681.7 588.3H770', w: 9, end: [770, 588.3], copy: [[530, 1040, 60, 13, 10], [738, 575, 16, 27, -20]], screen: [[530, 1040, 36, 13], [754, 570, 34, 36]] },
-        { d: 'M1703.3 958.7H1816', w: 9, start: [1703.3, 958.7], copy: [1688, 943, 130, 32, -22], screen: [1688, 943, 59, 32] }
-      ],
-      moaSlide16: [
-        { d: 'M299.5 599V692A25 25 0 0 0 324.5 717H494', w: 10, start: [299.2, 599] },
-        { d: 'M875 162H975', w: 24 },
-        { d: 'M1324 162H1424', w: 24 },
-        { d: 'M1715.8 599Q1772 577 1834 610', w: 20, start: [1715.8, 599], copy: [1700, 580, 140, 40, 28] }
-      ],
-      moaSlide17: [{ d: 'M573.7 652.5V600A22 22 0 0 1 595.7 578H1130', w: 9, start: [573.7, 652.5] }]
-    }).forEach(([id, lines]) => {
-      const slide = byId(id), svg = slide.querySelector('svg'), image = svg.querySelector('image');
-      const flows = lines.map(({ d, w, start, end, copy = [], screen = [] }, n) => {
-        const name = `${id}Line${n}`, cover = addSvg(svg, 'g', { mask: `url(#${name})` }), area = around(d, w + 20);
-        const list = (v) => (Array.isArray(v[0]) || !v.length ? v : [v]), copies = list(copy), screens = list(screen);
-        const atCopy = ([x, y]) => copies.some((c) => c[0] === x && c[1] === y);
-        /* 흰색은 copy 구간과, 따로 떨어진 screen 구간을 비우고 칠함 (겹치면 Safari에서 테두리 위에 옅은 윤곽선이 생김) */
-        addSvg(cover, 'path', { d: `M${area.x} ${area.y}h${area.width}v${area.height}h${-area.width}Z${[...copies, ...screens.filter((s) => !atCopy(s))].map(([x, y, width, height]) => `M${x + 1} ${y + 1}h${width - 2}v${height - 2}h${2 - width}Z`).join('')}`, 'fill-rule': 'evenodd', fill: '#fff', class: 'flow-cover' });
-        /* 다크모드 사진은 바탕이 투명해서, 옮겨 덮는 사진 뒤에도 바탕색을 깔아 줌 */
-        copies.forEach(([x, y, width, height]) => {
-          const skip = screens.find((s) => s[0] === x && s[1] === y)?.[2] ?? 0; // 흰 화면이 깔릴 자리는 비움 (Safari에서 옅은 윤곽선이 생김)
-          addSvg(cover, 'rect', { x: x + skip, y, width: width - skip, height, class: 'flow-cover flow-under' });
-        });
-        /* 끝점이 흰 휴대폰 화면 안에 있는 곳은 다크모드에서도 흰색으로 덮음 */
-        screens.forEach(([x, y, width, height]) => addSvg(cover, 'rect', { x, y, width, height, fill: '#fff', class: 'flow-screen' }));
-        copies.forEach(([x, y, width, height, dy], c) => {
-          addSvg(addSvg(svg, 'clipPath', { id: `${name}Clip${c}` }), 'rect', { x, y, width, height });
-          const moved = addSvg(cover, 'g', { 'clip-path': `url(#${name}Clip${c})` }).appendChild(image.cloneNode());
-          moved.setAttribute('y', +image.getAttribute('y') + dy);
-        });
-        const mask = addSvg(svg, 'mask', { id: name, maskUnits: 'userSpaceOnUse', ...area }), point = start || end;
-        const line = (stroke, width, parent) => addSvg(parent, 'path', { d, fill: 'none', stroke, 'stroke-width': width });
-        const dot = (fill, r, parent) => addSvg(parent, 'circle', { cx: point[0], cy: point[1], r, fill });
-        line('#fff', w, mask);
-        if (point) dot('#fff', 13, mask);
-        const shown = addSvg(mask, 'g', {}), path = line('#000', w + 2, shown), length = path.getTotalLength();
-        return { shown, path, length, dot: point && dot('#000', 0, shown), from: start ? 0 : DOT + LONG };
-      });
-      loopOnView([slide], (elapsed) => {
-        const drawn = DOT + LONG, t = elapsed % (drawn + HOLD + FADE + REST), p = 0.5 - Math.cos(clamp((t - DOT) / LONG) * Math.PI) / 2;
-        flows.forEach(({ shown, path, length, dot, from }) => {
-          path.style.visibility = p ? '' : 'hidden';
-          setAttr(path, 'stroke-dasharray', `${length * p} 9999`);
-          if (dot) setAttr(dot, 'r', (15 * easeBetween(t, from, from + DOT)).toFixed(2));
-          shown.style.opacity = 1 - clamp((t - drawn - HOLD) / FADE);
-        });
-      });
-    });
-  }
-
   /* ================= 모아 3번 그래프 ================= */
   /* 막대, 원그래프, 수치가 0에서 차오름 */
   const research = byId('moaSlide3'), bars = findAll(research, '.moa-bar'), labels = findAll(research, '.moa-label'), pie = research.querySelector('.moa-pie');
@@ -1088,15 +1038,6 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     nums.forEach(({ el, value }) => { el.textContent = Math.round(value * p); el.parentNode.style.opacity = Math.min(1, p * 3); });
     labels.forEach((el) => { el.style.opacity = Math.min(1, p * 3); });
   });
-
-  /* ================= 모아 4번, 5번, 19번 / 커리어루트 2번에서 쓰는 화살표 ================= */
-  /* 화살표 하나를 p(0~1)만큼 그림 */
-  const findArrows = (slide) => findAll(slide, '.moa-arrow').map((el) => ({ el, step: +el.dataset.step, line: el.querySelector('.moa-arrow-line'), head: el.querySelector('.moa-arrow-head') }));
-  function drawArrow({ el, line, head }, p) {
-    el.style.visibility = p ? '' : 'hidden';
-    setAttr(line, 'd', `M-20.9 0H${-20.9 + 41.8 * p}`);
-    head.style.opacity = Math.max(0, (p - 0.7) / 0.3);
-  }
 
   /* ================= 배민 UI 1/2 평가 슬라이더 (PC와 휴대폰이 같은 동작을 씀) ================= */
   /* data-rate가 붙은 사진 두 장(기울어진 폰 tilt, 평가 카드 flat)의 슬라이더를 가리고, 같은 모양의 움직이는 슬라이더를 얹음.
@@ -1182,26 +1123,9 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     loopOnView([area], (elapsed) => screens.forEach(({ show, scoresAt }) => show(scoresAt(elapsed))));
   });
 
-  /* ================= 모아 5번, 커리어루트 2번 화살표 ================= */
-  /* 화살표가 data-step 순서대로 그려짐 */
-  ['moaSlide5', 'careerSlide2'].forEach((id) => {
-    const slide = byId(id), arrows = findArrows(slide);
-    const steps = Math.max(...arrows.map((a) => a.step)) + 1;
-    playOnView(slide, (t) => arrows.forEach((a) => drawArrow(a, clamp(t * steps - a.step))));
-  });
-
-  /* ================= 모아 19번 화살표 ================= */
-  /* 짧은 간격으로 계속 반복: 그려짐 300 → 머묾 250 → 사라짐 150 → 쉼 50 (ms) */
-  const outcome = byId('moaSlide19'), [outcomeArrow] = findArrows(outcome);
-  loopOnView([outcome], (elapsed) => {
-    const t = elapsed % 750;
-    drawArrow(outcomeArrow, easeOut(clamp(t / 300)));
-    outcomeArrow.el.style.opacity = 1 - clamp((t - 550) / 150);
-  });
-
   /* ================= 모아 4번 숫자와 번개 ================= */
-  /* 숫자 두 개, 화살표 두 개, 번개가 동시에 시작. 숫자와 화살표는 한 번, 번개는 계속 반복 */
-  const insight = byId('moaSlide4'), insightArrows = findArrows(insight);
+  /* 숫자 두 개와 번개가 동시에 시작. 숫자는 한 번, 번개는 계속 반복 */
+  const insight = byId('moaSlide4');
   const bigs = findAll(insight, '.moa-big').map((el) => { const num = el.querySelector('.moa-big-num'); return { el, num, value: +num.textContent }; });
   /* 번쩍임 밝기: [번개가 친 뒤 ms, 밝기]. 두 번 번쩍이고 서서히 원래 색으로 돌아옴 */
   const flashes = [[0, 0], [110, 1], [230, 0.15], [330, 1], [900, 0]];
@@ -1213,13 +1137,11 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
   }
   let boltStart = 0; // 숫자가 움직이기 시작한 시각 (0이면 아직 시작 전)
   playOnView(insight, (t) => {
-    const ms = t * 1800;
     if (!t) boltStart = 0; else boltStart ||= performance.now();
     bigs.forEach(({ el, num, value }) => { // 숫자: 1800ms
       num.textContent = Math.round(value * easeOut(t));
       el.style.opacity = Math.min(1, t * 12);
     });
-    insightArrows.forEach((a) => drawArrow(a, clamp(ms / 600))); // 화살표: 600ms
   });
   /* 번개: 치고 번쩍임 900ms → 1000ms 머묾 → 300ms 사라짐 → 100ms 쉼. PC와 휴대폰이 같은 동작을 씀 */
   function boltIn(box) {

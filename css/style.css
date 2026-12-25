@@ -683,7 +683,7 @@ picture { display: contents; } /* 휴대폰에서는 선명한 svg 아이콘을 
 [data-theme="dark"] .bm-slide :is(path, circle)[fill="#4B4B4B"] { fill: var(--k-mark); }
 [data-theme="dark"] #bmSlide10 path:is([stroke="#6B6B6B"], [stroke="#464646"]) { stroke: #A3A3A3; }
 [data-theme="dark"] #bmSlide8 circle[fill="#4B4B4B"], [data-theme="dark"] #moaSlide5 circle[fill="#4B4B4B"] { fill: #4B4B4B; } /* 흰 숫자, 흰 아이콘이 얹힌 원 */
-[data-theme="dark"] #moaSlide5 path[stroke="#4B4B4B"] { stroke: #4B4B4B; } /* 노란 원 위의 체크 */
+[data-theme="dark"] #moaSlide5 path[stroke="#4B4B4B"]:not(.flow *) { stroke: #4B4B4B; } /* 노란 원 위의 체크 */
 [data-theme="dark"] #moaSlide18 circle[fill="#4135B9"] { fill: #7A6CF5; }
 /* 커리어루트 */
 [data-theme="dark"] #careerSlide2 stop[stop-color="#3C3C3C"] { stop-color: #A3A3A3; }
@@ -693,7 +693,7 @@ picture { display: contents; } /* 휴대폰에서는 선명한 svg 아이콘을 
 [data-theme="dark"] #careerSlide6 rect[fill="#D3DDD7"] { fill: #1F3A2B; }
 [data-theme="dark"] #careerSlide6 rect[stroke="#3A3F3A"] { stroke: #5A605A; }
 /* 휴대폰 화면과 바탕을 함께 지나는 점선 화살표: 흰 화면 위에서는 어둡게, 어두운 바탕 위에서는 밝게 보임 */
-[data-theme="dark"] .bm-slide .yt-flow { mix-blend-mode: difference; }
+[data-theme="dark"] .bm-slide .flow:not(.is-plain) { mix-blend-mode: difference; }
 /* 휴대폰이 두 장에 걸쳐 이어지는 슬라이드: 바탕을 비워 이음새에 어두운 선이 생기지 않게 함 */
 [data-theme="dark"] :is(#moaSlide10, #moaSlide11, #moaSlide13, #moaSlide14) > svg > rect:first-of-type { fill: transparent; }
 /* 모아 연결선을 가리는 덮개 (script.js) */

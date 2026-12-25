@@ -249,6 +249,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .m-arrow { display: block; width: 20px; height: auto; margin: 22px auto; fill: none; stroke: var(--key); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .m-arrow.is-long { margin: 28px auto; }
 .m-arrow.is-dash { stroke: var(--m-mark); stroke-width: 1.4; }
+.m-arrow.is-dash.is-key { stroke: var(--key); }
 
 /* 단계 (아이콘, 제목, 설명) */
 .m-steps { margin-top: 48px; }
@@ -644,7 +645,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 [data-theme="dark"] [data-case="career-root"] .m-summary .m-card:nth-child(n) { border-color: #A3A3A3; }
 [data-case="career-root"] .m-summary .m-card.is-key:nth-child(n) { border: 0; background: var(--key-grad); }
 .m-arrow.is-ring { width: 18px; margin: 14px auto; stroke: var(--m-mark); }
-.is-ring .is-head { fill: var(--m-mark); }
 /* 브랜드 컨셉 */
 .m-verse { font-weight: 300; font-size: min(19px, 5vw); line-height: 38px; letter-spacing: -0.02em; }
 .m-verse b { font-size: 1.32em; color: var(--key-text); }
