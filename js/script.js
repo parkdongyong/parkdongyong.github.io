@@ -673,9 +673,9 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     const mask = addSvg(svg, 'mask', { id, maskUnits: 'userSpaceOnUse', x: -4, y: -4, width: width + 8, height: height + 8 });
     const show = addSvg(mask, 'path', { d: line.getAttribute('d'), fill: 'none', stroke: '#fff', 'stroke-width': 14, 'stroke-linecap': 'butt', 'stroke-dasharray': `${length} 9999` });
     const end = line.getPointAtLength(1e4), tip = addSvg(mask, 'circle', { cx: end.x, cy: end.y, r: 8, fill: '#fff' });
-    const fast = 'fast' in svg.dataset, hold = fast ? 100 : 1200; // data-fast: 빠르게 반복
+    const fast = 'fast' in svg.dataset, speed = +svg.dataset.loop, hold = fast ? 100 : speed ? 700 : 1200; // data-fast: 빠르게 반복. data-loop="4": 1px을 그리는 시간(ms), 비우면 9
     loopOnView([svg], (elapsed) => {
-      const time = Math.max(fast ? 450 : 700, length * 9), t = elapsed % (time + hold + 700), p = 0.5 - Math.cos(clamp(t / time) * Math.PI) / 2;
+      const time = Math.max(fast || speed ? 450 : 700, length * (speed || 9)), t = elapsed % (time + hold + 700), p = 0.5 - Math.cos(clamp(t / time) * Math.PI) / 2;
       setAttr(show, 'stroke-dasharray', `${(length * p).toFixed(1)} 9999`);
       setAttr(show, 'visibility', p ? 'visible' : 'hidden');
       setAttr(tip, 'visibility', p > 0.93 ? 'visible' : 'hidden');
