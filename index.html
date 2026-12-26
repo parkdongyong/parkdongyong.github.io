@@ -26,9 +26,11 @@
     }
   </script>
   <meta name="darkreader-lock" /><!-- 다크모드 확장 프로그램(Dark Reader)이 색을 또 바꾸지 않게 함 -->
-  <!-- 주소 끝의 ?v= 는 휴대폰이 저장해 둔 예전 파일을 쓰지 않게 함. css나 js를 고치면 세 곳의 숫자를 모두 바꿀 것 -->
-  <link rel="stylesheet" href="css/style.css?v=20261226-1" />
-  <link rel="stylesheet" href="css/mobile.css?v=20261226-1" media="(max-width: 767px)" /><!-- 휴대폰 화면 (폭 767px 이하에서만 적용) -->
+  <!-- 주소 끝의 ?v= 는 휴대폰이 저장해 둔 예전 파일을 쓰지 않게 함. css나 js를 고치면 다섯 곳의 숫자를 모두 바꿀 것 -->
+  <link rel="stylesheet" href="css/style.css?v=20261226-2" />
+  <link rel="stylesheet" href="css/mobile.css?v=20261226-2" media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" /><!-- 휴대폰 화면 (폭 767px 이하). 태블릿에서도 바탕으로 씀 -->
+  <link rel="stylesheet" href="css/tablet.css?v=20261226-2" media="(min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" /><!-- 태블릿 화면 (768~1023px, 세로 화면은 1199px까지). 가로에서도 바탕으로 씀 -->
+  <link rel="stylesheet" href="css/tablet-landscape.css?v=20261226-2" media="(min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" /><!-- 태블릿 가로 화면 (1024~1199px, 터치 기기는 1399px까지) -->
 </head>
 <body>
   <!--
@@ -115,15 +117,15 @@
           <div class="tools-section about-stagger about-section-hover about-tools">
             <h2 class="about-heading">Tools</h2>
             <div class="tools-grid">
-              <div class="tool-box" style="--tool-delay: 0.42s" title="Figma"><picture><source media="(max-width: 767px)" srcset="images/tools/figma.svg" /><img src="images/tools/figma.webp" alt="Figma" /></picture></div>
-              <div class="tool-box" style="--tool-delay: 0.49s" title="Adobe Illustrator"><picture><source media="(max-width: 767px)" srcset="images/tools/illustrator.svg" /><img src="images/tools/illustrator.webp" alt="Adobe Illustrator" /></picture></div>
-              <div class="tool-box" style="--tool-delay: 0.56s" title="Adobe Photoshop"><picture><source media="(max-width: 767px)" srcset="images/tools/photoshop.svg" /><img src="images/tools/photoshop.webp" alt="Adobe Photoshop" /></picture></div>
-              <div class="tool-box" style="--tool-delay: 0.63s" title="HTML5"><picture><source media="(max-width: 767px)" srcset="images/tools/html.svg" /><img src="images/tools/html.webp" alt="HTML5" /></picture></div>
-              <div class="tool-box" style="--tool-delay: 0.70s" title="CSS3"><picture><source media="(max-width: 767px)" srcset="images/tools/css.svg" /><img src="images/tools/css.webp" alt="CSS3" /></picture></div>
-              <div class="tool-box" style="--tool-delay: 0.77s" title="JavaScript"><picture><source media="(max-width: 767px)" srcset="images/tools/js.svg" /><img src="images/tools/js.webp" alt="JavaScript" /></picture></div>
-              <div class="tool-box" style="--tool-delay: 0.84s" title="Claude"><picture><source media="(max-width: 767px)" srcset="images/tools/claude.svg" /><img src="images/tools/claude.webp" alt="Claude" /></picture></div>
-              <div class="tool-box" style="--tool-delay: 0.91s" title="ChatGPT"><picture><source media="(max-width: 767px)" srcset="images/tools/chatgpt.svg" /><img src="images/tools/chatgpt.webp" alt="ChatGPT" /></picture></div>
-              <div class="tool-box" style="--tool-delay: 0.98s" title="Gemini"><picture><source media="(max-width: 767px)" srcset="images/tools/gemini.svg" /><img src="images/tools/gemini.webp" alt="Gemini" /></picture></div>
+              <div class="tool-box" style="--tool-delay: 0.42s" title="Figma"><picture><source media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" srcset="images/tools/figma.svg" /><img src="images/tools/figma.webp" alt="Figma" /></picture></div>
+              <div class="tool-box" style="--tool-delay: 0.49s" title="Adobe Illustrator"><picture><source media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" srcset="images/tools/illustrator.svg" /><img src="images/tools/illustrator.webp" alt="Adobe Illustrator" /></picture></div>
+              <div class="tool-box" style="--tool-delay: 0.56s" title="Adobe Photoshop"><picture><source media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" srcset="images/tools/photoshop.svg" /><img src="images/tools/photoshop.webp" alt="Adobe Photoshop" /></picture></div>
+              <div class="tool-box" style="--tool-delay: 0.63s" title="HTML5"><picture><source media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" srcset="images/tools/html.svg" /><img src="images/tools/html.webp" alt="HTML5" /></picture></div>
+              <div class="tool-box" style="--tool-delay: 0.70s" title="CSS3"><picture><source media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" srcset="images/tools/css.svg" /><img src="images/tools/css.webp" alt="CSS3" /></picture></div>
+              <div class="tool-box" style="--tool-delay: 0.77s" title="JavaScript"><picture><source media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" srcset="images/tools/js.svg" /><img src="images/tools/js.webp" alt="JavaScript" /></picture></div>
+              <div class="tool-box" style="--tool-delay: 0.84s" title="Claude"><picture><source media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" srcset="images/tools/claude.svg" /><img src="images/tools/claude.webp" alt="Claude" /></picture></div>
+              <div class="tool-box" style="--tool-delay: 0.91s" title="ChatGPT"><picture><source media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" srcset="images/tools/chatgpt.svg" /><img src="images/tools/chatgpt.webp" alt="ChatGPT" /></picture></div>
+              <div class="tool-box" style="--tool-delay: 0.98s" title="Gemini"><picture><source media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" srcset="images/tools/gemini.svg" /><img src="images/tools/gemini.webp" alt="Gemini" /></picture></div>
             </div>
           </div>
           <div class="edu-section about-stagger about-section-hover about-edu">
@@ -1524,11 +1526,11 @@
                 <p class="m-p">현직자 피드백과 실무 미션 중심의 커리어 서비스에 <b>브랜드 아이덴티티</b>를 정립하고, 이를 기반으로 한 UI 화면 설계와 <b>디자인 시스템</b> 구축</p>
                 <h3 class="m-h3 is-next">Summary</h3>
                 <div class="m-summary">
-                  <div class="m-card"><h4>Problem</h4><p>심층 인터뷰 6명 중 4명이<br />현직자 피드백을 받아본 적 없을 만큼<br />접근 채널이 부족</p></div>
+                  <div class="m-card"><h4>Problem</h4><p>심층 인터뷰 6명 중 4명이 <br />현직자 피드백을 받아본 적 없을 만큼 <br />접근 채널이 부족</p></div>
                   <svg class="m-arrow is-dash is-ring" data-loop viewBox="0 0 20 44" aria-hidden="true"><path stroke-dasharray="4 4" d="M10 1V41"/><path d="M4.5 35.5L10 41L15.5 35.5"/></svg>
-                  <div class="m-card"><h4>Approach</h4><p>‘숲’과 ‘뿌리’라는 브랜드 서사를<br />시각적 언어로 구축하고,<br />UI 화면에 적용</p></div>
+                  <div class="m-card"><h4>Approach</h4><p>‘숲’과 ‘뿌리’라는 브랜드 서사를 <br />시각적 언어로 구축하고, <br />UI 화면에 적용</p></div>
                   <svg class="m-arrow is-dash is-ring" data-loop viewBox="0 0 20 44" aria-hidden="true"><path stroke-dasharray="4 4" d="M10 1V41"/><path d="M4.5 35.5L10 41L15.5 35.5"/></svg>
-                  <div class="m-card is-key"><h4>Outcome</h4><p>커스텀 리퀴드 글래스<br />내비게이션을 포함한<br />모든 화면의<br />디자인 시스템 완성</p></div>
+                  <div class="m-card is-key"><h4>Outcome</h4><p>커스텀 리퀴드 글래스 <br />내비게이션을 포함한 <br />모든 화면의 <br />디자인 시스템 완성</p></div>
                 </div>
               </section>
 
@@ -1634,9 +1636,9 @@
                   <li><div><svg viewBox="0 .5 400 896" role="img" aria-label="온보딩 4단계 AI 테스트를 통해 나의 피드백 성향을 알아볼까요?"><image data-light="images/careerroot/m-step4.webp" width="400" height="897" data-dark="images/careerroot/m-step4.webp" /></svg><b>4</b></div></li>
                 </ol>
                 <ul class="m-types">
-                  <li><svg viewBox="786 152 140 156" role="img" aria-label="갈팡질팡 모범생 캐릭터"><image data-light="images/dark/careerroot/slide08-2.webp" x="0" y="0" width="1147" height="1051" data-dark="images/dark/careerroot/slide08-2.webp" /></svg><div><h4>갈팡질팡 모범생</h4><p>진단부터 처방까지 차근차근 잡아주는<br />주치의형 멘토를 원해요</p></div></li>
-                  <li><svg viewBox="617 312 140 156" role="img" aria-label="깐깐한 디테일러 캐릭터"><image data-light="images/dark/careerroot/slide08-2.webp" x="0" y="0" width="1147" height="1051" data-dark="images/dark/careerroot/slide08-2.webp" /></svg><div><h4>깐깐한 디테일러</h4><p>나와 같은 도메인의 고퀄리티 포트폴리오를<br />보유한 도제형 멘토를 원해요</p></div></li>
-                  <li><svg viewBox="819 422 140 156" role="img" aria-label="팩폭 환영 효율러 캐릭터"><image data-light="images/dark/careerroot/slide08-2.webp" x="0" y="0" width="1147" height="1051" data-dark="images/dark/careerroot/slide08-2.webp" /></svg><div><h4>팩폭 환영 효율러</h4><p>합격 사유를 데이터로 짚어주는<br />Personal Trainer형 멘토를 원해요</p></div></li>
+                  <li><svg viewBox="786 152 140 156" role="img" aria-label="갈팡질팡 모범생 캐릭터"><image data-light="images/dark/careerroot/slide08-2.webp" x="0" y="0" width="1147" height="1051" data-dark="images/dark/careerroot/slide08-2.webp" /></svg><div><h4>갈팡질팡 모범생</h4><p>진단부터 처방까지 차근차근 잡아주는 <br />주치의형 멘토를 원해요</p></div></li>
+                  <li><svg viewBox="617 312 140 156" role="img" aria-label="깐깐한 디테일러 캐릭터"><image data-light="images/dark/careerroot/slide08-2.webp" x="0" y="0" width="1147" height="1051" data-dark="images/dark/careerroot/slide08-2.webp" /></svg><div><h4>깐깐한 디테일러</h4><p>나와 같은 도메인의 고퀄리티 포트폴리오를 <br />보유한 도제형 멘토를 원해요</p></div></li>
+                  <li><svg viewBox="819 422 140 156" role="img" aria-label="팩폭 환영 효율러 캐릭터"><image data-light="images/dark/careerroot/slide08-2.webp" x="0" y="0" width="1147" height="1051" data-dark="images/dark/careerroot/slide08-2.webp" /></svg><div><h4>팩폭 환영 효율러</h4><p>합격 사유를 데이터로 짚어주는 <br />Personal Trainer형 멘토를 원해요</p></div></li>
                 </ul>
                 <svg class="m-shot is-result-phone" viewBox="30 30 448 890" role="img" aria-label="피드백 성향 결과 화면: 마음 약한 야망가. 아래에 커리어루트 시작하기 버튼"><clipPath id="mCrResult"><rect x="30" y="30" width="448" height="890"/></clipPath><g clip-path="url(#mCrResult)"><image data-light="images/dark/careerroot/slide08-2.webp" x="0" y="0" width="1147" height="1051" data-dark="images/dark/careerroot/slide08-2.webp" /></g></svg>
                 <div class="m-pass">
@@ -3483,6 +3485,6 @@
     <div class="intern-lightbox-inner"><img class="intern-lightbox-img" id="internLightboxImg" src="" alt="" /></div>
   </div>
 
-  <script src="js/script.js?v=20261226-1"></script>
+  <script src="js/script.js?v=20261226-2"></script>
 </body>
 </html>

@@ -42,8 +42,8 @@ const settleGroups = {
 };
 let settleTimer = null;
 
-/* 휴대폰 화면인지. 폭은 index.html의 css/mobile.css 연결 줄과 같게 맞출 것 */
-const phone = matchMedia('(max-width: 767px)');
+/* 휴대폰이나 태블릿 화면인지. 조건은 index.html의 css/mobile.css 연결 줄과 같게 맞출 것 */
+const phone = matchMedia('(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)');
 
 /* ================= 화면 크기에 맞추기 ================= */
 // 메뉴: 왼쪽 간격 고정. 콘텐츠: 메뉴를 뺀 나머지 공간의 중앙. 크기는 메뉴를 접거나 펼쳐도 같음
