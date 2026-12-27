@@ -27,10 +27,10 @@
   </script>
   <meta name="darkreader-lock" /><!-- 다크모드 확장 프로그램(Dark Reader)이 색을 또 바꾸지 않게 함 -->
   <!-- 주소 끝의 ?v= 는 휴대폰이 저장해 둔 예전 파일을 쓰지 않게 함. css나 js를 고치면 다섯 곳의 숫자를 모두 바꿀 것 -->
-  <link rel="stylesheet" href="css/style.css?v=20261226-2" />
-  <link rel="stylesheet" href="css/mobile.css?v=20261226-2" media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" /><!-- 휴대폰 화면 (폭 767px 이하). 태블릿에서도 바탕으로 씀 -->
-  <link rel="stylesheet" href="css/tablet.css?v=20261226-2" media="(min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" /><!-- 태블릿 화면 (768~1023px, 세로 화면은 1199px까지). 가로에서도 바탕으로 씀 -->
-  <link rel="stylesheet" href="css/tablet-landscape.css?v=20261226-2" media="(min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" /><!-- 태블릿 가로 화면 (1024~1199px, 터치 기기는 1399px까지) -->
+  <link rel="stylesheet" href="css/style.css?v=20261227-1" />
+  <link rel="stylesheet" href="css/mobile.css?v=20261227-1" media="(max-width: 767px), (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" /><!-- 휴대폰 화면 (폭 767px 이하). 태블릿에서도 바탕으로 씀 -->
+  <link rel="stylesheet" href="css/tablet.css?v=20261227-1" media="(min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait), (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" /><!-- 태블릿 화면 (768~1023px, 세로 화면은 1199px까지). 가로에서도 바탕으로 씀 -->
+  <link rel="stylesheet" href="css/tablet-landscape.css?v=20261227-1" media="(min-width: 1024px) and (max-width: 1199px) and (orientation: landscape), (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse)" /><!-- 태블릿 가로 화면 (1024~1199px, 터치 기기는 1399px까지) -->
 </head>
 <body>
   <!--
@@ -1239,35 +1239,39 @@
                     <text x="1748.851" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="196.989">주문하던 가게</text>
                     <text x="2008.485" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="62.231">기타</text>
 
-                    <!-- 카드 2 -->
-                    <text x="2387.8" y="704.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="535.421">Q. 리뷰 작성이 번거롭나요?</text>
-                    <path class="bm4-vbar" fill="#70C8CC" d="M2518.5 1337V841.5q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
-                    <path class="bm4-vbar" fill="#AEAEAE" d="M2717.1 1337V1154.4q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
-                    <path class="bm4-vbar" fill="#DADADA" d="M2921.4 1337V1243.5q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
-                    <rect x="2493" y="1335.5" width="590" height="6" fill="#B7B7B7"/>
-                    <text x="2535.559" y="894.0" font-size="36" font-weight="600" fill="#FFFFFF">62.2%</text>
-                    <text x="2741.63" y="1122.4" font-size="30" font-weight="600" fill="#B5B5B5">24.3%</text>
-                    <text x="2956.256" y="1211.5" font-size="30" font-weight="600" fill="#B5B5B5">13.5%</text>
-                    <text x="2543.775" y="1389.6" font-size="36" font-weight="600" fill="#4B4B4B" textLength="92.15">그렇다</text>
-                    <text x="2741.209" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="93.782">아니다</text>
-                    <text x="2931.508" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="123.685">상관없다</text>
+                    <!-- 카드 2 : 파이 차트 (만족도, 원래 세 번째 자리에서 옮김) -->
+                    <g transform="translate(-1047 0)">
+                      <text x="3434.8" y="704.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="603.521">Q. 현재 리뷰 시스템의 만족도는</text>
+                      <text x="3436.6" y="754.2" font-size="48" font-weight="600" fill="#4B4B4B" textLength="329.135">어느 정도인가요?</text>
+                      <path class="bm4-pie" fill="#D9D9D9" d="M3819 1107L3819.0 903.0A204 204 0 0 1 3887.0 914.7Z"/>
+                      <path class="bm4-pie" fill="#BEBEBE" d="M3819 1107L3887.0 914.7A204 204 0 0 1 3992.7 1000.0Z"/>
+                      <path class="bm4-pie" fill="#AEAEAE" d="M3819 1107L3992.7 1000.0A204 204 0 0 1 4001.2 1198.8Z"/>
+                      <path class="bm4-pie" fill="#70C8CC" stroke="#70C8CC" stroke-width="5" stroke-linejoin="round" d="M3819 1107L4015.0 1205.8A219.5 219.5 0 0 1 3601.3 1134.9Z"/>
+                      <path class="bm4-pie" fill="#328588" stroke="#328588" stroke-width="5" stroke-linejoin="round" d="M3819 1107L3601.3 1134.9A219.5 219.5 0 0 1 3819.0 887.5Z"/>
+                      <text x="3839.5" y="889.9" font-size="30" font-weight="500" fill="#B5B5B5" textLength="188.229">매우 만족 5.4%</text>
+                      <text x="3972.1" y="967.4" font-size="30" font-weight="500" fill="#B5B5B5" textLength="143.228">만족 10.8%</text>
+                      <text x="3896.004" y="1091.5" font-size="30" font-weight="600" fill="#E5E5E5" textLength="103.791">상관없다</text>
+                      <text x="3904.653" y="1124.5" font-size="30" font-weight="600" fill="#E5E5E5">16.2%</text>
+                      <text x="3641.839" y="1035.6" font-size="36" font-weight="600" fill="#FFFFFF" textLength="165.683">매우 불만족</text>
+                      <text x="3670.097" y="1077.1" font-size="36" font-weight="600" fill="#FFFFFF">27%</text>
+                      <text x="3760.141" y="1212.1" font-size="36" font-weight="600" fill="#FFFFFF" textLength="93.818">불만족</text>
+                      <text x="3751.595" y="1254.1" font-size="36" font-weight="600" fill="#FFFFFF">40.5%</text>
+                    </g>
 
-                    <!-- 카드 3 : 파이 차트 -->
-                    <text x="3434.8" y="704.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="603.521">Q. 현재 리뷰 시스템의 만족도는</text>
-                    <text x="3436.6" y="754.2" font-size="48" font-weight="600" fill="#4B4B4B" textLength="329.135">어느 정도인가요?</text>
-                    <path class="bm4-pie" fill="#D9D9D9" d="M3819 1107L3819.0 903.0A204 204 0 0 1 3887.0 914.7Z"/>
-                    <path class="bm4-pie" fill="#BEBEBE" d="M3819 1107L3887.0 914.7A204 204 0 0 1 3992.7 1000.0Z"/>
-                    <path class="bm4-pie" fill="#AEAEAE" d="M3819 1107L3992.7 1000.0A204 204 0 0 1 4001.2 1198.8Z"/>
-                    <path class="bm4-pie" fill="#70C8CC" stroke="#70C8CC" stroke-width="5" stroke-linejoin="round" d="M3819 1107L4015.0 1205.8A219.5 219.5 0 0 1 3601.3 1134.9Z"/>
-                    <path class="bm4-pie" fill="#328588" stroke="#328588" stroke-width="5" stroke-linejoin="round" d="M3819 1107L3601.3 1134.9A219.5 219.5 0 0 1 3819.0 887.5Z"/>
-                    <text x="3839.5" y="889.9" font-size="30" font-weight="500" fill="#B5B5B5" textLength="188.229">매우 만족 5.4%</text>
-                    <text x="3972.1" y="967.4" font-size="30" font-weight="500" fill="#B5B5B5" textLength="143.228">만족 10.8%</text>
-                    <text x="3896.004" y="1091.5" font-size="30" font-weight="600" fill="#E5E5E5" textLength="103.791">상관없다</text>
-                    <text x="3904.653" y="1124.5" font-size="30" font-weight="600" fill="#E5E5E5">16.2%</text>
-                    <text x="3641.839" y="1035.6" font-size="36" font-weight="600" fill="#FFFFFF" textLength="165.683">매우 불만족</text>
-                    <text x="3670.097" y="1077.1" font-size="36" font-weight="600" fill="#FFFFFF">27%</text>
-                    <text x="3760.141" y="1212.1" font-size="36" font-weight="600" fill="#FFFFFF" textLength="93.818">불만족</text>
-                    <text x="3751.595" y="1254.1" font-size="36" font-weight="600" fill="#FFFFFF">40.5%</text>
+                    <!-- 카드 3 (리뷰 작성, 원래 두 번째 자리에서 옮김) -->
+                    <g transform="translate(1047 0)">
+                      <text x="2387.8" y="704.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="535.421">Q. 리뷰 작성이 번거롭나요?</text>
+                      <path class="bm4-vbar" fill="#70C8CC" d="M2518.5 1337V841.5q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
+                      <path class="bm4-vbar" fill="#AEAEAE" d="M2717.1 1337V1154.4q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
+                      <path class="bm4-vbar" fill="#DADADA" d="M2921.4 1337V1243.5q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
+                      <rect x="2493" y="1335.5" width="590" height="6" fill="#B7B7B7"/>
+                      <text x="2535.559" y="894.0" font-size="36" font-weight="600" fill="#FFFFFF">62.2%</text>
+                      <text x="2741.63" y="1122.4" font-size="30" font-weight="600" fill="#B5B5B5">24.3%</text>
+                      <text x="2956.256" y="1211.5" font-size="30" font-weight="600" fill="#B5B5B5">13.5%</text>
+                      <text x="2543.775" y="1389.6" font-size="36" font-weight="600" fill="#4B4B4B" textLength="92.15">그렇다</text>
+                      <text x="2741.209" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="93.782">아니다</text>
+                      <text x="2931.508" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="123.685">상관없다</text>
+                    </g>
 
                     <!-- 카드 4 -->
                     <text x="1340.8" y="1632.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="438.631">Q. 리뷰를 신뢰하나요?</text>
@@ -2277,14 +2281,6 @@
                     </div>
                   </div>
                   <div class="m-card" data-play>
-                    <h4 class="m-q">Q. 리뷰 작성이 번거롭나요?</h4>
-                    <div class="m-bars is-three">
-                      <div class="is-main"><i data-grow="y" style="height: 100%; background: var(--key)"></i><b data-num class="in" style="bottom: calc(100% - 28px)">62.2%</b><span>그렇다</span></div>
-                      <div><i data-grow="y" style="height: 39.1%; background: var(--m-gray)"></i><b data-num style="bottom: 39.1%">24.3%</b><span>아니다</span></div>
-                      <div><i data-grow="y" style="height: 21.7%; background: var(--m-rest)"></i><b data-num style="bottom: 21.7%">13.5%</b><span>상관없다</span></div>
-                    </div>
-                  </div>
-                  <div class="m-card" data-play>
                     <h4 class="m-q">Q. 현재 리뷰 시스템의 만족도는<br />어느 정도인가요?</h4>
                     <svg class="m-svg" viewBox="3560 850 600 500" role="img" aria-label="매우 불만족 27%, 불만족 40.5%, 상관없다 16.2%, 만족 10.8%, 매우 만족 5.4%">
                       <clipPath id="mBmPie"><path/></clipPath>
@@ -2299,6 +2295,14 @@
                       <g font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="middle"><text x="3926" y="1100">상관없다</text><text x="3926" y="1132" data-num>16.2%</text></g>
                       <g font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="middle"><text x="3718" y="1032">매우 불만족</text><text x="3718" y="1072" data-num>27%</text><text x="3806" y="1210">불만족</text><text x="3806" y="1251" data-num>40.5%</text></g>
                     </svg>
+                  </div>
+                  <div class="m-card" data-play>
+                    <h4 class="m-q">Q. 리뷰 작성이 번거롭나요?</h4>
+                    <div class="m-bars is-three">
+                      <div class="is-main"><i data-grow="y" style="height: 100%; background: var(--key)"></i><b data-num class="in" style="bottom: calc(100% - 28px)">62.2%</b><span>그렇다</span></div>
+                      <div><i data-grow="y" style="height: 39.1%; background: var(--m-gray)"></i><b data-num style="bottom: 39.1%">24.3%</b><span>아니다</span></div>
+                      <div><i data-grow="y" style="height: 21.7%; background: var(--m-rest)"></i><b data-num style="bottom: 21.7%">13.5%</b><span>상관없다</span></div>
+                    </div>
                   </div>
                   <div class="m-card" data-play>
                     <h4 class="m-q">Q. 리뷰를 신뢰하나요?</h4>
@@ -3485,6 +3489,6 @@
     <div class="intern-lightbox-inner"><img class="intern-lightbox-img" id="internLightboxImg" src="" alt="" /></div>
   </div>
 
-  <script src="js/script.js?v=20261226-2"></script>
+  <script src="js/script.js?v=20261227-1"></script>
 </body>
 </html>

@@ -104,8 +104,9 @@
 .m-hbars i { height: 46px; }
 
 /* 5. 설계 방향: 가로로 이어지는 세 단계 */
-.m-steps { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr); align-items: stretch; }
-.m-steps > .m-step:nth-child(n) { display: flex; flex-direction: column; align-items: center; padding: 28px 12px; }
+.m-steps { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) 72px calc((100% - 172px) / 3 + 28px); align-items: stretch; } /* 화살표(48px) 양옆을 12px씩 비움. 마지막 칸은 테두리와 안쪽 여백(28px)만큼 넓혀 흰 카드 세 장의 폭을 맞춤 */
+.m-steps > .m-step:nth-child(n) { display: flex; flex-direction: column; align-items: center; padding: 28px 0; }
+.m-steps > .m-step.is-key:nth-child(n) { padding: 26px 12px; } /* 테두리 2px을 빼서 세 칸의 높이를 맞춤 */
 .m-steps > .m-step > p { flex: 1; display: grid; place-content: center; width: 100%; padding: 16px 10px; font-size: 14.5px; line-height: 23px; text-wrap: balance; }
 .m-steps > .m-arrow { align-self: center; justify-self: center; margin: 0; transform: rotate(-90deg); } /* 아래 화살표를 오른쪽으로 돌림 */
 .m-step img { height: 72px; }
