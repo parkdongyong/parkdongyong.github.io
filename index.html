@@ -1213,34 +1213,80 @@
                     <text x="286.875" y="809.9" font-size="42" font-weight="400" fill="#7A7A7A" textLength="835.654">리뷰 이용 과정에서 나타나는 불편 요소를 도출하고,</text>
                     <text x="286.875" y="870.3" font-size="42" font-weight="400" fill="#7A7A7A" textLength="843.648">프로젝트의 핵심 문제를 정의하기 위한 근거를 확보.</text>
 
-                    <!-- 카드 배경 5개 -->
-                    <image class="shade" data-light="images/shadow/bm4-1.webp" x="1234" y="554" width="3108" height="1869" preserveAspectRatio="none"/><g fill="#FFFFFF">
-                      <rect x="1273" y="593" width="935.5" height="862" rx="100"/>
-                      <rect x="2320" y="593" width="935.5" height="862" rx="100"/>
-                      <rect x="3367" y="593" width="935.5" height="862" rx="100"/>
-                      <rect x="1273" y="1521" width="1233.5" height="863" rx="100"/>
-                      <rect x="2618" y="1521" width="1685.5" height="863" rx="100"/>
+                    <!-- 카드 배경 5개 (그림자는 위아래를 뒤집어 씀) -->
+                    <image class="shade" data-light="images/shadow/bm4-1.webp" x="1234" y="554" width="3108" height="1869" preserveAspectRatio="none" transform="matrix(1 0 0 -1 0 2977)"/><g fill="#FFFFFF">
+                      <rect x="1273" y="1522" width="935.5" height="862" rx="100"/>
+                      <rect x="2320" y="1522" width="935.5" height="862" rx="100"/>
+                      <rect x="3367" y="1522" width="935.5" height="862" rx="100"/>
+                      <rect x="1273" y="593" width="1233.5" height="863" rx="100"/>
+                      <rect x="2618" y="593" width="1685.5" height="863" rx="100"/>
                     </g>
 
-                    <!-- 카드 1 -->
-                    <text x="1340.8" y="705.0" font-size="48" font-weight="600" fill="#4B4B4B" textLength="520.479">Q. 주문할 음식점을 고를 때</text>
-                    <text x="1342.3" y="754.2" font-size="48" font-weight="600" fill="#4B4B4B" textLength="563.859">가장 중요하게 생각하는 것은?</text>
-                    <path class="bm4-vbar" fill="#70C8CC" d="M1374.6 1337V841.5q0-18.0 18-18.0h101.0q18 0 18 18.0V1337Z"/>
-                    <path class="bm4-vbar" fill="#9FC4C6" d="M1573.2 1337V1022.7q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
-                    <path class="bm4-vbar" fill="#AEAEAE" d="M1771.5 1337V1113.4q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
-                    <path class="bm4-vbar" fill="#DADADA" d="M1969.8 1337V1324.8q0-18.0 18-18.0h101.0q18 0 18 18.0V1337Z"/>
-                    <rect x="1350" y="1335.5" width="782" height="6" fill="#B7B7B7"/>
-                    <text x="1390.638" y="894.0" font-size="36" font-weight="600" fill="#FFFFFF">45.9%</text>
-                    <text x="1590.011" y="1071.7" font-size="36" font-weight="600" fill="#FFFFFF">29.7%</text>
-                    <text x="1797.833" y="1081.4" font-size="30" font-weight="600" fill="#B5B5B5">21.6%</text>
-                    <text x="1997.098" y="1292.8" font-size="30" font-weight="600" fill="#B5B5B5">2.7%</text>
-                    <text x="1379.813" y="1389.6" font-size="36" font-weight="600" fill="#4B4B4B" textLength="134.863">리뷰 내용</text>
-                    <text x="1578.968" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="133.764">사진 리뷰</text>
-                    <text x="1748.851" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="196.989">주문하던 가게</text>
-                    <text x="2008.485" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="62.231">기타</text>
+                    <!-- 윗줄: 신뢰 여부, 신뢰하지 못하는 원인 (안쪽 좌표는 아랫줄 기준) -->
+                    <g transform="translate(0 -928)">
+                      <!-- 카드 4 -->
+                      <text x="1340.8" y="1632.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="438.631">Q. 리뷰를 신뢰하나요?</text>
+                      <rect x="1573" y="1832.4" width="5" height="283.6" fill="#B7B7B7"/>
+                      <path class="bm4-hbar" fill="#70C8CC" d="M1577.4 1854.3h580.8q18 0 18 18v63.3q0 18 -18 18H1577.4Z"/>
+                      <path class="bm4-hbar" fill="#AEAEAE" d="M1577.4 1994.7h79.5q18 0 18 18v63.3q0 18 -18 18H1577.4Z"/>
+                      <text x="1434.7" y="1920.7" font-size="42" font-weight="600" fill="#929292" textLength="108.994">아니오</text>
+                      <text x="1434.8" y="2062.4" font-size="36" font-weight="600" fill="#929292" textLength="30.989">예</text>
+                      <text x="2214.2" y="1924.9" font-size="60" font-weight="700" fill="#70C8CC">86%</text>
+                      <text x="2213.4" y="2056.2" font-size="36" font-weight="600" fill="#B5B5B5">14%</text>
 
-                    <!-- 카드 2 : 파이 차트 (만족도, 원래 세 번째 자리에서 옮김) -->
-                    <g transform="translate(-1047 0)">
+                      <!-- 카드 5 : 버블 차트 -->
+                      <text x="2684.8" y="1633.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="672.886">Q. 신뢰하지 못하는 원인이 뭔가요?</text>
+                      <circle class="bm4-bubble" cx="3577" cy="1935.5" r="271" fill="#70C8CC"/>
+                      <circle class="bm4-bubble" cx="3229.3" cy="1904.7" r="166.5" fill="#9FC4C6" stroke="#FFFFFF" stroke-width="17"/>
+                      <circle class="bm4-bubble" cx="3291.7" cy="2146.6" r="145" fill="#9F9F9F" stroke="#FFFFFF" stroke-width="17"/>
+                      <circle class="bm4-bubble" cx="3470.1" cy="2211.1" r="88" fill="#B8B8B8" stroke="#FFFFFF" stroke-width="14"/>
+                      <text x="3450.239" y="1884.6" font-size="48" font-weight="700" fill="#FFFFFF" textLength="262.823">기준의 모호성</text>
+                      <text x="3444.743" y="2013.6" font-size="96" font-weight="700" fill="#FFFFFF">37.8</text>
+                      <text x="3649.688" y="2013.1" font-size="72" font-weight="700" fill="#FFFFFF" textLength="63.299">%</text>
+                      <text x="3100.319" y="1893.0" font-size="24" font-weight="700" fill="#FFFFFF" textLength="258.972">사진 없이 텍스트만 있는 리뷰</text>
+                      <text x="3164.791" y="1958.2" font-size="48" font-weight="700" fill="#FFFFFF">29.7</text>
+                      <text x="3263.586" y="1958.1" font-size="30" font-weight="700" fill="#FFFFFF" textLength="26.083">%</text>
+                      <text x="3194.554" y="2139.0" font-size="24" font-weight="700" fill="#FFFFFF" textLength="188.683">정보 필터링의 불편함</text>
+                      <text x="3253.622" y="2193.4" font-size="36" font-weight="700" fill="#FFFFFF">27</text>
+                      <text x="3298.386" y="2193.3" font-size="24" font-weight="700" fill="#FFFFFF" textLength="20.952">%</text>
+                      <text x="3451.672" y="2194.5" font-size="24" font-weight="700" fill="#FFFFFF" textLength="41.357">기타</text>
+                      <text x="3431.278" y="2249.4" font-size="36" font-weight="700" fill="#FFFFFF">5.4</text>
+                      <text x="3484.555" y="2249.1" font-size="30" font-weight="700" fill="#FFFFFF" textLength="26.947">%</text>
+                    </g>
+
+                    <!-- 아랫줄: 중요한 것, 리뷰 작성, 만족도 (안쪽 좌표는 윗줄 기준) -->
+                    <g transform="translate(0 929)">
+                      <!-- 카드 1 -->
+                      <text x="1340.8" y="705.0" font-size="48" font-weight="600" fill="#4B4B4B" textLength="520.479">Q. 주문할 음식점을 고를 때</text>
+                      <text x="1342.3" y="754.2" font-size="48" font-weight="600" fill="#4B4B4B" textLength="563.859">가장 중요하게 생각하는 것은?</text>
+                      <path class="bm4-vbar" fill="#70C8CC" d="M1374.6 1337V841.5q0-18.0 18-18.0h101.0q18 0 18 18.0V1337Z"/>
+                      <path class="bm4-vbar" fill="#9FC4C6" d="M1573.2 1337V1022.7q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
+                      <path class="bm4-vbar" fill="#AEAEAE" d="M1771.5 1337V1113.4q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
+                      <path class="bm4-vbar" fill="#DADADA" d="M1969.8 1337V1324.8q0-18.0 18-18.0h101.0q18 0 18 18.0V1337Z"/>
+                      <rect x="1350" y="1335.5" width="782" height="6" fill="#B7B7B7"/>
+                      <text x="1390.638" y="894.0" font-size="36" font-weight="600" fill="#FFFFFF">45.9%</text>
+                      <text x="1590.011" y="1071.7" font-size="36" font-weight="600" fill="#FFFFFF">29.7%</text>
+                      <text x="1797.833" y="1081.4" font-size="30" font-weight="600" fill="#B5B5B5">21.6%</text>
+                      <text x="1997.098" y="1292.8" font-size="30" font-weight="600" fill="#B5B5B5">2.7%</text>
+                      <text x="1379.813" y="1389.6" font-size="36" font-weight="600" fill="#4B4B4B" textLength="134.863">리뷰 내용</text>
+                      <text x="1578.968" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="133.764">사진 리뷰</text>
+                      <text x="1748.851" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="196.989">주문하던 가게</text>
+                      <text x="2008.485" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="62.231">기타</text>
+
+                      <!-- 카드 2 -->
+                      <text x="2387.8" y="704.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="535.421">Q. 리뷰 작성이 번거롭나요?</text>
+                      <path class="bm4-vbar" fill="#70C8CC" d="M2518.5 1337V841.5q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
+                      <path class="bm4-vbar" fill="#AEAEAE" d="M2717.1 1337V1154.4q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
+                      <path class="bm4-vbar" fill="#DADADA" d="M2921.4 1337V1243.5q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
+                      <rect x="2493" y="1335.5" width="590" height="6" fill="#B7B7B7"/>
+                      <text x="2535.559" y="894.0" font-size="36" font-weight="600" fill="#FFFFFF">62.2%</text>
+                      <text x="2741.63" y="1122.4" font-size="30" font-weight="600" fill="#B5B5B5">24.3%</text>
+                      <text x="2956.256" y="1211.5" font-size="30" font-weight="600" fill="#B5B5B5">13.5%</text>
+                      <text x="2543.775" y="1389.6" font-size="36" font-weight="600" fill="#4B4B4B" textLength="92.15">그렇다</text>
+                      <text x="2741.209" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="93.782">아니다</text>
+                      <text x="2931.508" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="123.685">상관없다</text>
+
+                      <!-- 카드 3 : 파이 차트 -->
                       <text x="3434.8" y="704.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="603.521">Q. 현재 리뷰 시스템의 만족도는</text>
                       <text x="3436.6" y="754.2" font-size="48" font-weight="600" fill="#4B4B4B" textLength="329.135">어느 정도인가요?</text>
                       <path class="bm4-pie" fill="#D9D9D9" d="M3819 1107L3819.0 903.0A204 204 0 0 1 3887.0 914.7Z"/>
@@ -1257,50 +1303,6 @@
                       <text x="3760.141" y="1212.1" font-size="36" font-weight="600" fill="#FFFFFF" textLength="93.818">불만족</text>
                       <text x="3751.595" y="1254.1" font-size="36" font-weight="600" fill="#FFFFFF">40.5%</text>
                     </g>
-
-                    <!-- 카드 3 (리뷰 작성, 원래 두 번째 자리에서 옮김) -->
-                    <g transform="translate(1047 0)">
-                      <text x="2387.8" y="704.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="535.421">Q. 리뷰 작성이 번거롭나요?</text>
-                      <path class="bm4-vbar" fill="#70C8CC" d="M2518.5 1337V841.5q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
-                      <path class="bm4-vbar" fill="#AEAEAE" d="M2717.1 1337V1154.4q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
-                      <path class="bm4-vbar" fill="#DADADA" d="M2921.4 1337V1243.5q0-18.0 18-18.0h100.8q18 0 18 18.0V1337Z"/>
-                      <rect x="2493" y="1335.5" width="590" height="6" fill="#B7B7B7"/>
-                      <text x="2535.559" y="894.0" font-size="36" font-weight="600" fill="#FFFFFF">62.2%</text>
-                      <text x="2741.63" y="1122.4" font-size="30" font-weight="600" fill="#B5B5B5">24.3%</text>
-                      <text x="2956.256" y="1211.5" font-size="30" font-weight="600" fill="#B5B5B5">13.5%</text>
-                      <text x="2543.775" y="1389.6" font-size="36" font-weight="600" fill="#4B4B4B" textLength="92.15">그렇다</text>
-                      <text x="2741.209" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="93.782">아니다</text>
-                      <text x="2931.508" y="1389.6" font-size="36" font-weight="600" fill="#B5B5B5" textLength="123.685">상관없다</text>
-                    </g>
-
-                    <!-- 카드 4 -->
-                    <text x="1340.8" y="1632.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="438.631">Q. 리뷰를 신뢰하나요?</text>
-                    <rect x="1573" y="1832.4" width="5" height="283.6" fill="#B7B7B7"/>
-                    <path class="bm4-hbar" fill="#70C8CC" d="M1577.4 1854.3h580.8q18 0 18 18v63.3q0 18 -18 18H1577.4Z"/>
-                    <path class="bm4-hbar" fill="#AEAEAE" d="M1577.4 1994.7h79.5q18 0 18 18v63.3q0 18 -18 18H1577.4Z"/>
-                    <text x="1434.7" y="1920.7" font-size="42" font-weight="600" fill="#929292" textLength="108.994">아니오</text>
-                    <text x="1434.8" y="2062.4" font-size="36" font-weight="600" fill="#929292" textLength="30.989">예</text>
-                    <text x="2214.2" y="1924.9" font-size="60" font-weight="700" fill="#70C8CC">86%</text>
-                    <text x="2213.4" y="2056.2" font-size="36" font-weight="600" fill="#B5B5B5">14%</text>
-
-                    <!-- 카드 5 : 버블 차트 -->
-                    <text x="2684.8" y="1633.7" font-size="48" font-weight="600" fill="#4B4B4B" textLength="672.886">Q. 신뢰하지 못하는 원인이 뭔가요?</text>
-                    <circle class="bm4-bubble" cx="3577" cy="1935.5" r="271" fill="#70C8CC"/>
-                    <circle class="bm4-bubble" cx="3229.3" cy="1904.7" r="166.5" fill="#9FC4C6" stroke="#FFFFFF" stroke-width="17"/>
-                    <circle class="bm4-bubble" cx="3291.7" cy="2146.6" r="145" fill="#9F9F9F" stroke="#FFFFFF" stroke-width="17"/>
-                    <circle class="bm4-bubble" cx="3470.1" cy="2211.1" r="88" fill="#B8B8B8" stroke="#FFFFFF" stroke-width="14"/>
-                    <text x="3450.239" y="1884.6" font-size="48" font-weight="700" fill="#FFFFFF" textLength="262.823">기준의 모호성</text>
-                    <text x="3444.743" y="2013.6" font-size="96" font-weight="700" fill="#FFFFFF">37.8</text>
-                    <text x="3649.688" y="2013.1" font-size="72" font-weight="700" fill="#FFFFFF" textLength="63.299">%</text>
-                    <text x="3100.319" y="1893.0" font-size="24" font-weight="700" fill="#FFFFFF" textLength="258.972">사진 없이 텍스트만 있는 리뷰</text>
-                    <text x="3164.791" y="1958.2" font-size="48" font-weight="700" fill="#FFFFFF">29.7</text>
-                    <text x="3263.586" y="1958.1" font-size="30" font-weight="700" fill="#FFFFFF" textLength="26.083">%</text>
-                    <text x="3194.554" y="2139.0" font-size="24" font-weight="700" fill="#FFFFFF" textLength="188.683">정보 필터링의 불편함</text>
-                    <text x="3253.622" y="2193.4" font-size="36" font-weight="700" fill="#FFFFFF">27</text>
-                    <text x="3298.386" y="2193.3" font-size="24" font-weight="700" fill="#FFFFFF" textLength="20.952">%</text>
-                    <text x="3451.672" y="2194.5" font-size="24" font-weight="700" fill="#FFFFFF" textLength="41.357">기타</text>
-                    <text x="3431.278" y="2249.4" font-size="36" font-weight="700" fill="#FFFFFF">5.4</text>
-                    <text x="3484.555" y="2249.1" font-size="30" font-weight="700" fill="#FFFFFF" textLength="26.947">%</text>
                   </svg>
                 </article>
               </section>
@@ -1320,8 +1322,8 @@
 <text x="343.555" y="122.21" font-size="22" font-weight="400" fill="#929292">3/3</text>
 <text x="95.62" y="235.35" font-size="22" font-weight="600" fill="#6B6B6B" textLength="186.769">Design Decision</text>
 <text x="95.62" y="269.33" font-size="14" font-weight="400" textLength="709.064" fill="#7A7A7A">리뷰를 신뢰하지 못하는 원인으로 ‘기준의 모호성’(37.8%), ‘사진 없는 리뷰’(29.7%), ‘정보 필터링의 불편함’(27%)을 확인.</text>
-<text x="95.62" y="289.33" font-size="14" font-weight="400" textLength="473.511" fill="#7A7A7A">세 원인 모두 텍스트만으로는 필요한 정보를 판단하기 어렵기 때문이라고 해석하여,</text>
-<text x="95.62" y="310.12" font-size="14" font-weight="400" fill="#7A7A7A" textLength="443.965">텍스트 중심 구조 대신 사진과 슬라이드 중심의 리뷰 경험으로 설계 방향 결정.</text>
+<text x="95.62" y="289.33" font-size="14" font-weight="400" textLength="604.306" fill="#7A7A7A">세 원인 모두 텍스트만으로는 필요한 정보를 판단하기 어렵기 때문이라고 해석하여, 텍스트 중심 구조 대신</text>
+<text x="95.62" y="309.33" font-size="14" font-weight="400" fill="#7A7A7A" textLength="312.847">사진과 슬라이드 중심의 리뷰 경험으로 설계 방향 결정.</text>
 <text x="267.966" y="588.34" font-size="22" font-weight="600" fill="#6B6B6B" textLength="106.327">Research</text>
 <text x="276.919" y="629.29" font-size="22" font-weight="600" fill="#6B6B6B" textLength="88.441">문제 정의</text>
 <text x="259.614" y="703.02" font-size="14" font-weight="400" fill="#6B6B6B" textLength="123.623">평가 기준의 모호함과</text>
@@ -2272,39 +2274,6 @@
                 <p class="m-p">응답 데이터를 분석하여 핵심 인사이트로 정리해 리뷰 이용 과정에서 나타나는 불편 요소를 도출하고, 프로젝트의 핵심 문제를 정의하기 위한 근거를 확보.</p>
                 <div class="m-cards">
                   <div class="m-card" data-play>
-                    <h4 class="m-q">Q. 주문할 음식점을 고를 때<br />가장 중요하게 생각하는 것은?</h4>
-                    <div class="m-bars">
-                      <div class="is-main"><i data-grow="y" style="height: 100%; background: var(--key)"></i><b data-num class="in" style="bottom: calc(100% - 28px)">45.9%</b><span>리뷰 내용</span></div>
-                      <div><i data-grow="y" style="height: 64.7%; background: var(--key-soft)"></i><b data-num class="in" style="bottom: calc(64.7% - 28px)">29.7%</b><span>사진 리뷰</span></div>
-                      <div><i data-grow="y" style="height: 47.1%; background: var(--m-gray)"></i><b data-num style="bottom: 47.1%">21.6%</b><span>주문하던 가게</span></div>
-                      <div><i data-grow="y" style="height: 5.9%; background: var(--m-rest)"></i><b data-num style="bottom: 5.9%">2.7%</b><span>기타</span></div>
-                    </div>
-                  </div>
-                  <div class="m-card" data-play>
-                    <h4 class="m-q">Q. 현재 리뷰 시스템의 만족도는<br />어느 정도인가요?</h4>
-                    <svg class="m-svg" viewBox="3560 850 600 500" role="img" aria-label="매우 불만족 27%, 불만족 40.5%, 상관없다 16.2%, 만족 10.8%, 매우 만족 5.4%">
-                      <clipPath id="mBmPie"><path/></clipPath>
-                      <g data-pie="mBmPie" data-cx="3819" data-cy="1107" data-r="240">
-                        <path class="f-rest" d="M3819 1107L3819.0 903.0A204 204 0 0 1 3887.0 914.7Z"/>
-                        <path class="f-gray2" d="M3819 1107L3887.0 914.7A204 204 0 0 1 3992.7 1000.0Z"/>
-                        <path class="f-gray" d="M3819 1107L3992.7 1000.0A204 204 0 0 1 4001.2 1198.8Z"/>
-                        <path class="f-key s-key" stroke-width="5" stroke-linejoin="round" d="M3819 1107L4015.0 1205.8A219.5 219.5 0 0 1 3601.3 1134.9Z"/>
-                        <path class="f-deep s-deep" stroke-width="5" stroke-linejoin="round" d="M3819 1107L3601.3 1134.9A219.5 219.5 0 0 1 3819.0 887.5Z"/>
-                      </g>
-                      <g font-size="25" font-weight="500" class="f-faint"><text x="3842" y="888">매우 만족 <tspan data-num>5.4%</tspan></text><text x="3975" y="960">만족 <tspan data-num>10.8%</tspan></text></g>
-                      <g font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="middle"><text x="3926" y="1100">상관없다</text><text x="3926" y="1132" data-num>16.2%</text></g>
-                      <g font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="middle"><text x="3718" y="1032">매우 불만족</text><text x="3718" y="1072" data-num>27%</text><text x="3806" y="1210">불만족</text><text x="3806" y="1251" data-num>40.5%</text></g>
-                    </svg>
-                  </div>
-                  <div class="m-card" data-play>
-                    <h4 class="m-q">Q. 리뷰 작성이 번거롭나요?</h4>
-                    <div class="m-bars is-three">
-                      <div class="is-main"><i data-grow="y" style="height: 100%; background: var(--key)"></i><b data-num class="in" style="bottom: calc(100% - 28px)">62.2%</b><span>그렇다</span></div>
-                      <div><i data-grow="y" style="height: 39.1%; background: var(--m-gray)"></i><b data-num style="bottom: 39.1%">24.3%</b><span>아니다</span></div>
-                      <div><i data-grow="y" style="height: 21.7%; background: var(--m-rest)"></i><b data-num style="bottom: 21.7%">13.5%</b><span>상관없다</span></div>
-                    </div>
-                  </div>
-                  <div class="m-card" data-play>
                     <h4 class="m-q">Q. 리뷰를 신뢰하나요?</h4>
                     <div class="m-hbars">
                       <span>아니오</span><div><i data-grow="x" style="width: 72%; background: var(--key)"></i><b data-num class="is-main">86%</b></div>
@@ -2324,6 +2293,39 @@
                         <g data-late font-size="29"><text x="3272" y="2126">정보 필터링의</text><text x="3272" y="2162">불편함</text><text x="3272" y="2212" font-size="40" data-num>27%</text></g>
                         <g data-late font-size="29"><text x="3470" y="2200">기타</text><text x="3470" y="2243" font-size="36" data-num>5.4%</text></g>
                       </g>
+                    </svg>
+                  </div>
+                  <div class="m-card" data-play>
+                    <h4 class="m-q">Q. 주문할 음식점을 고를 때<br />가장 중요하게 생각하는 것은?</h4>
+                    <div class="m-bars">
+                      <div class="is-main"><i data-grow="y" style="height: 100%; background: var(--key)"></i><b data-num class="in" style="bottom: calc(100% - 28px)">45.9%</b><span>리뷰 내용</span></div>
+                      <div><i data-grow="y" style="height: 64.7%; background: var(--key-soft)"></i><b data-num class="in" style="bottom: calc(64.7% - 28px)">29.7%</b><span>사진 리뷰</span></div>
+                      <div><i data-grow="y" style="height: 47.1%; background: var(--m-gray)"></i><b data-num style="bottom: 47.1%">21.6%</b><span>주문하던 가게</span></div>
+                      <div><i data-grow="y" style="height: 5.9%; background: var(--m-rest)"></i><b data-num style="bottom: 5.9%">2.7%</b><span>기타</span></div>
+                    </div>
+                  </div>
+                  <div class="m-card" data-play>
+                    <h4 class="m-q">Q. 리뷰 작성이 번거롭나요?</h4>
+                    <div class="m-bars is-three">
+                      <div class="is-main"><i data-grow="y" style="height: 100%; background: var(--key)"></i><b data-num class="in" style="bottom: calc(100% - 28px)">62.2%</b><span>그렇다</span></div>
+                      <div><i data-grow="y" style="height: 39.1%; background: var(--m-gray)"></i><b data-num style="bottom: 39.1%">24.3%</b><span>아니다</span></div>
+                      <div><i data-grow="y" style="height: 21.7%; background: var(--m-rest)"></i><b data-num style="bottom: 21.7%">13.5%</b><span>상관없다</span></div>
+                    </div>
+                  </div>
+                  <div class="m-card" data-play>
+                    <h4 class="m-q">Q. 현재 리뷰 시스템의 만족도는<br />어느 정도인가요?</h4>
+                    <svg class="m-svg" viewBox="3560 850 600 500" role="img" aria-label="매우 불만족 27%, 불만족 40.5%, 상관없다 16.2%, 만족 10.8%, 매우 만족 5.4%">
+                      <clipPath id="mBmPie"><path/></clipPath>
+                      <g data-pie="mBmPie" data-cx="3819" data-cy="1107" data-r="240">
+                        <path class="f-rest" d="M3819 1107L3819.0 903.0A204 204 0 0 1 3887.0 914.7Z"/>
+                        <path class="f-gray2" d="M3819 1107L3887.0 914.7A204 204 0 0 1 3992.7 1000.0Z"/>
+                        <path class="f-gray" d="M3819 1107L3992.7 1000.0A204 204 0 0 1 4001.2 1198.8Z"/>
+                        <path class="f-key s-key" stroke-width="5" stroke-linejoin="round" d="M3819 1107L4015.0 1205.8A219.5 219.5 0 0 1 3601.3 1134.9Z"/>
+                        <path class="f-deep s-deep" stroke-width="5" stroke-linejoin="round" d="M3819 1107L3601.3 1134.9A219.5 219.5 0 0 1 3819.0 887.5Z"/>
+                      </g>
+                      <g font-size="25" font-weight="500" class="f-faint"><text x="3842" y="888">매우 만족 <tspan data-num>5.4%</tspan></text><text x="3975" y="960">만족 <tspan data-num>10.8%</tspan></text></g>
+                      <g font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="middle"><text x="3926" y="1100">상관없다</text><text x="3926" y="1132" data-num>16.2%</text></g>
+                      <g font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="middle"><text x="3718" y="1032">매우 불만족</text><text x="3718" y="1072" data-num>27%</text><text x="3806" y="1210">불만족</text><text x="3806" y="1251" data-num>40.5%</text></g>
                     </svg>
                   </div>
                 </div>
