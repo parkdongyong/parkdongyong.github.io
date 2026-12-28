@@ -902,6 +902,43 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
     }), duration);
   });
 
+  /* ================= 표지 네 장의 제목과 글자 (각 프로젝트 1번) ================= */
+  /* 휴대폰 움직임에 어울리게 프로젝트마다 다르게 나타남. 차오르는 퍼센트 숫자는 위의 효과만 쓰도록 뺌
+     starts: "Case Study"·제목 첫 줄·둘째 줄이 출발하는 시각, meta: Date 줄이 출발하는 시각, step: 그 아래로 한 줄마다 늦어지는 시간, length: 한 줄이 움직이는 시간 (모두 ms)
+     from: 출발 위치 [x, y] (sub: "Case Study", l1/l2: 제목 두 줄, label: 왼쪽 항목 이름, value: 오른쪽 내용). from이 없으면 제자리에서 서서히 나타나기만 함 */
+  const coverTexts = {
+    /* 배민: 맨 위는 위에서, 나머지는 왼쪽에서 한 줄씩 미끄러져 들어옴 */
+    bmSlide1: { starts: [0, 35, 70], meta: 105, step: 35, length: 900, from: { sub: [0, -28], l1: [-28, 0], l2: [-28, 0], label: [-28, 0], value: [-28, 0] } },
+    /* 엽떡: 떠오르는 휴대폰을 따라 "Case Study" → 제목 → 내용이 박자를 두고 아래에서 올라옴 */
+    ytSlide1: { starts: [0, 80, 110], meta: 150, step: 22, length: 850, from: { sub: [0, 24], l1: [0, 44], l2: [0, 44], label: [0, 24], value: [0, 24] } },
+    /* 모아: 모여드는 휴대폰처럼 양쪽에서 가운데로 모임 */
+    moaSlide1: { starts: [0, 60, 60], meta: 140, step: 35, length: 1000, from: { sub: [0, -24], l1: [-36, 0], l2: [36, 0], label: [-32, 0], value: [32, 0] } },
+    /* 커리어루트: 천천히 펼쳐지는 휴대폰에 맞춰, 움직임 없이 제자리에서 서서히 나타남 */
+    careerSlide1: { starts: [0, 80, 80], meta: 160, step: 0, length: 1400 }
+  };
+  Object.entries(coverTexts).forEach(([id, { starts, meta, step, length, from }]) => {
+    const cover = byId(id), kinds = { sub: '.x4-hero-sub', l1: '.l1', l2: '.l2', label: '.x4-meta-label', value: '.x4-meta-t' };
+    let row = -1, rowTop = -Infinity;
+    const texts = findAll(cover, '.x4-hero-sub, .x4-hero-title > span, .x4-meta-t').map((el) => {
+      const kind = Object.keys(kinds).find((k) => el.matches(kinds[k]));
+      let start = starts[['sub', 'l1', 'l2'].indexOf(kind)];
+      if (start === undefined) { // 높이가 같은 글자는 한 줄로 함께 출발
+        const top = parseFloat(el.style.top);
+        if (Math.abs(top - rowTop) >= 10) { row++; rowTop = top; }
+        start = meta + step * row;
+      }
+      return { el, kind, start };
+    }).filter(({ el }) => !/\d%$/.test(el.textContent));
+    const duration = meta + step * row + length;
+    playOnView(cover, (t) => texts.forEach(({ el, kind, start }) => {
+      const p = t < 1 ? easeBetween(t * duration, start, start + length) : 1, { style } = el;
+      style.opacity = p < 1 ? p.toFixed(3) : '';
+      if (!from) return;
+      const [x, y] = from[kind];
+      style.transform = p < 1 ? `translate(${(x * (1 - p)).toFixed(2)}px, ${(y * (1 - p)).toFixed(2)}px)` : '';
+    }), duration);
+  });
+
   /* ================= 배민 4번 그래프 ================= */
   /* 그래프와 수치가 0에서 차오름 */
   {
